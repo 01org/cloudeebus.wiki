@@ -13,7 +13,7 @@ Connection to the cloudeebus.py server. Returns nothing.
 
  `uri` : websocket uri, for instance `ws://localhost:9000` 
 
- `manifest` : A json manifest. See the ["managing security"](wiki/Security) section for an example. When server runs in `--opendoor` mode, pass `null`. 
+ `manifest` : A json manifest. See the ["managing security"](Security) section for an example. When server runs in `--opendoor` mode, pass `null`. 
 
  `successCB` : callback fired when connection succeeds, takes no argument.
 
