@@ -1,0 +1,116 @@
+## Javascript API
+
+Following is a brief description of the cloudeebus Javascript objects and their methods. This API is designed to be somewhat similar to the higher level [dbus-python APIs](http://dbus.freedesktop.org/doc/dbus-python/api/). All asynchronous methods take optional success and error callbacks.
+
+### cloudeebus
+
+There is one global instance of the `cloudeebus` object created when `cloudeebus.js` is loaded.
+ It manages the initial connection to the server, and holds the Session and System bus connection.
+
+  * `cloudeebus.connect(uri, manifest, successCB, errorCB)`
+
+Connection to the cloudeebus.py server. Returns nothing.
+
+ `uri` : websocket uri, for instance `ws://localhost:9000` 
+
+ `manifest` : A json manifest. See the ["managing security"](wiki/Security) section for an example. When server runs in `--opendoor` mode, pass `null`. 
+
+ `successCB` : callback fired when connection succeeds, takes no argument.
+
+ `errorCB` : callback fired when connection fails, takes error message string for argument. 
+
+
+
+  * `cloudeebus.SessionBus()`
+
+Returns a `cloudeebus.BusConnection` object holding a connection to the Session bus.
+
+
+  * `cloudeebus.SystemBus()`
+
+Returns a `cloudeebus.BusConnection` object holding a connection to the Session bus.
+
+
+  * `cloudeebus.log(message)`
+
+Does nothing. Replace by your custom method to display internal error messages, for instance: 
+
+	cloudeebus.log = function(msg) {
+		alert(msg);
+	}
+
+
+### cloudeebus.BusConnection
+
+  * `getObject(busName, objectPath, introspectCB, errorCB)`
+
+Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be registered for DBus signals.
+
+ `busName` : DBus service, for instance `org.gnome.ScreenSaver` 
+
+ `objectPath` : Object for which to get the proxy, for instance `/` 
+
+ `introspectCB` : Optional callback. If passed, the object is populated with its methods and attributes and passed to the callback as argument. 
+
+ `errorCB` : callback fired on introspection error, takes error message string for argument. 
+
+
+### cloudeebus.ProxyObject
+
+
+  * `callMethod(ifName, method, args, successCB, errorCB)`
+
+Calls a DBus method on the proxy object. Returns nothing.
+
+ `ifName` : Interface name, for instance `org.gnome.ScreenSaver` 
+
+ `method` : Name of the method to call, for instance `SetActive` 
+
+ `args` : Argument list for the method, for instance `[true]` 
+
+ `successCB` : callback fired when connection succeeds, takes the dbus method results for arguments. 
+
+ `errorCB` : callback fired on error, takes error message string for argument. 
+
+If the object is introspected, the method can be called directly by its name, for instance in the example above: 
+ `obj.SetActive(true)` 
+ instead of: 
+ `obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true])` 
+
+
+  * `connectToSignal(ifName, signal, successCB, errorCB)`
+
+Connects the proxy object to a DBus signal. Returns nothing.
+
+ `ifName` : Interface name, for instance `org.gnome.ScreenSaver` 
+
+ `signal` : Name of the signal to register for, for instance `ActiveChanged` 
+
+ `successCB` : callback fired when the signal is emitted takes the dbus signal data for arguments. 
+
+ `errorCB` : callback fired on error, takes error message string for argument. 
+
+
+
+## Example
+
+The following example locks the screen. No manifest is passed, so the server must be executed in `--opendoor` mode: 
+
+`cloudeebus.py --debug --opendoor` 
+
+
+The Javascript code connects to cloudeebus without a manifest, gets an introspected proxy for the screen saver root object on the session bus, and locks the screen.
+
+	function connectSuccess() {
+		var bus = cloudeebus.SessionBus();
+		bus.getObject("org.gnome.ScreenSaver", "/", lock);
+	}
+	
+	function lock(proxy) {
+		proxy.SetActive(true);
+	}
+	
+	cloudeebus.connect("ws://localhost:9000", null, connectSuccess);
+
+
+
