@@ -25,23 +25,17 @@ The `cloudeebus.py` wrapper shell goes in the executables path: `/usr/local/bin/
 
 ### Examples
 
-  * Running the server in debug mode with no security check
+#### Running the server in debug mode with no security check
 
-`cloudeebus.py --debug --opendoor`
+	cloudeebus.py --debug --opendoor
 
+#### Running the server in debug mode with credentials and a whitelist
 
-  * Running the server in debug mode with credentials and a whitelist
+	cloudeebus.py --debug --credentials=./CREDS --whitelist=./LIST
 
-`cloudeebus.py --debug --credentials=./CREDS --whitelist=./LIST`
+#### Running two servers with different credentials and whitelists
 
-
-  * Running two servers with different credentials and whitelists
-
-`cloudeebus.py --port=9001 --credentials=./CREDS1 --whitelist=./LIST1`
-
-`cloudeebus.py --port=9002 --credentials=./CREDS2 --whitelist=./LIST2`
-
-
-
+	cloudeebus.py --port=9001 --credentials=./CREDS1 --whitelist=./LIST1
+	cloudeebus.py --port=9002 --credentials=./CREDS2 --whitelist=./LIST2
 
 
