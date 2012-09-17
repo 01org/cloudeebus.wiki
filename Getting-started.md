@@ -1,4 +1,4 @@
-The server script and information files are installed in Python's dist-packages folder: `/usr/local/lib/python2.7/dist-packages/cloudeebus-0.0.1-py2.7.egg/`
+The server script and information files are installed in Python's dist-packages folder: `/usr/local/lib/python2.7/dist-packages/cloudeebus-0.1-py2.7.egg/`
 
 The `cloudeebus.py` wrapper shell goes in the executables path: `/usr/local/bin/cloudeebus.py`
 
