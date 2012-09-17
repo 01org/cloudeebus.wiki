@@ -3,7 +3,7 @@ Welcome to the cloudeebus wiki!
 ## [Getting started](wiki/Getting-started)
 Installing Cloudeebus, running the server, testing from a web page.
 
-## The [Cloudeebus API](wiki/API)
+## [Cloudeebus API](wiki/API)
 Developing with Cloudeebus. How to develop a web app, or implement a web API on top of DBus services using Cloudeebus.
 
 ## [Managing security](wiki/Security)
