@@ -1,4 +1,4 @@
-![cloudeebus banner](images/cloudeebus2.png)
+[[/images/cloudeebus2.png]]
 
 Welcome to the cloudeebus wiki!
 
@@ -10,4 +10,3 @@ Developing with Cloudeebus. How to develop a web app, or implement a web API on 
 
 ## [Managing security](wiki/Security)
 Running the server with credentials and a services whitelist, accessing the Javascript API using a manifest.
-
