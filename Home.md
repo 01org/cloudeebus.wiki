@@ -1,3 +1,5 @@
+![cloudeebus banner](images/cloudeebus2.png)
+
 Welcome to the cloudeebus wiki!
 
 ## [Getting started](wiki/Getting-started)
