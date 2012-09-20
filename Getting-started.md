@@ -1,3 +1,8 @@
+## Installing Cloudeebus from the project root directory:
+
+	sudo python setup.py install
+
+
 The server script and information files are installed in Python's dist-packages folder: `/usr/local/lib/python2.7/dist-packages/cloudeebus-0.1-py2.7.egg/`
 
 The `cloudeebus.py` wrapper shell goes in the executables path: `/usr/local/bin/cloudeebus.py`
