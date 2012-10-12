@@ -2,12 +2,16 @@
 
 	sudo python setup.py install
 
-
+### Installed files
 The server script and information files are installed in Python's dist-packages folder: `/usr/local/lib/python2.7/dist-packages/cloudeebus-0.1-py2.7.egg/`
 
 The `cloudeebus.py` wrapper shell goes in the executables path: `/usr/local/bin/cloudeebus.py`
 
+### Troubleshooting
+Cloudeebus needs the Autobahn and Twisted Python frameworks. If not already installed, these components are pulled automatically by the Python setup installer. The Twisted framework builds some of it's own components at installation, so it also needs Python headers. If the install process aborts, make sure these packages are installed.
 
+	sudo apt-get install python-setuptools
+	sudo apt-get install python-dev
 
 ## Running Cloudeebus
 
@@ -42,5 +46,4 @@ The `cloudeebus.py` wrapper shell goes in the executables path: `/usr/local/bin/
 
 	cloudeebus.py --port=9001 --credentials=./CREDS1 --whitelist=./LIST1
 	cloudeebus.py --port=9002 --credentials=./CREDS2 --whitelist=./LIST2
-
 
