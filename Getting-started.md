@@ -11,6 +11,7 @@ The `cloudeebus.py` wrapper shell goes in the executables path: `/usr/local/bin/
 Cloudeebus needs the Autobahn and Twisted Python frameworks. If not already installed, these components are pulled automatically by the Python setup installer. The Twisted framework builds some of it's own components at installation, so it also needs Python headers. If the install process aborts, make sure these packages are installed.
 
 	sudo apt-get install python-setuptools
+	sudo apt-get install python-argparse
 	sudo apt-get install python-dev
 
 ## Running Cloudeebus
@@ -46,4 +47,3 @@ Cloudeebus needs the Autobahn and Twisted Python frameworks. If not already inst
 
 	cloudeebus.py --port=9001 --credentials=./CREDS1 --whitelist=./LIST1
 	cloudeebus.py --port=9002 --credentials=./CREDS2 --whitelist=./LIST2
-
