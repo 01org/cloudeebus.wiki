@@ -37,7 +37,7 @@ Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be regi
 `busName` : DBus service, for instance `org.gnome.ScreenSaver`  
 `objectPath` : Object for which to get the proxy, for instance `/`  
 `introspectCB` : Optional callback. If passed, the object is populated with its methods and attributes and passed to the callback as argument.  
-`errorCB` : callback fired on introspection error, takes error message string for argument. 
+`errorCB` : Optional callback fired on introspection error, takes error message string for argument. 
 
 
 ### cloudeebus.ProxyObject
@@ -48,10 +48,10 @@ Calls a DBus method on the proxy object. Returns nothing.
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `method` : Name of the method to call, for instance `SetActive`  
 `args` : Argument list for the method, for instance `[true]`  
-`successCB` : callback fired when connection succeeds, takes the dbus method results for arguments.  
-`errorCB` : callback fired on error, takes error message string for argument.  
+`successCB` : Optional callback fired when method is completed successfully, takes the dbus method results for arguments.  
+`errorCB` : Optional callback fired on error, takes error message string for argument.  
 
-If the object is introspected, the method can be called directly by its name, for instance in the example above:  
+If the object is introspected, the method can be called directly by its name, for instance in the example above, callbacks omitted:  
 `obj.SetActive(true)`  
  instead of:  
 `obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true])`
@@ -62,7 +62,7 @@ Connects the proxy object to a DBus signal. Returns nothing.
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `signal` : Name of the signal to register for, for instance `ActiveChanged`  
 `successCB` : callback fired when the signal is emitted takes the dbus signal data for arguments.  
-`errorCB` : callback fired on error, takes error message string for argument.  
+`errorCB` : Optional callback fired on error, takes error message string for argument.  
 
 
 ## Example
