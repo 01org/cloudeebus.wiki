@@ -2,6 +2,8 @@
 
 Welcome to the cloudeebus wiki!
 
+## [Live demo](http://01org.github.com/cloudeebus)
+
 ## [Getting started](wiki/Getting-started)
 Installing Cloudeebus, running the server, testing from a web page.
 
