@@ -64,6 +64,12 @@ Connects the proxy object to a DBus signal. Returns nothing.
 `successCB` : callback fired when the signal is emitted takes the dbus signal data for arguments.  
 `errorCB` : Optional callback fired on error, takes error message string for argument.  
 
+#### `disconnectSignal(ifName, signal)`
+Disconnects the proxy object from a DBus signal. Returns nothing.  
+
+`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
+`signal` : Name of the signal to register for, for instance `ActiveChanged`  
+
 
 ## Example
 The following example locks the screen. No manifest is passed, so the server must be executed in `--opendoor` mode:  
