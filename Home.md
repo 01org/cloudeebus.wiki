@@ -2,8 +2,6 @@
 
 Welcome to the cloudeebus wiki!
 
-## [Live demo](http://01org.github.com/cloudeebus)
-
 ## [Getting started](wiki/Getting-started)
 Installing Cloudeebus, running the server, testing from a web page.
 
@@ -15,3 +13,9 @@ Developing with Cloudeebus. How to develop a web app, or implement a web API on 
 
 ## [Managing security](wiki/Security)
 Running the server with credentials and a services whitelist, accessing the Javascript API using a manifest.
+
+## [Live demo](http://01org.github.com/cloudeebus) and applications:
+* [cloud-neard](https://github.com/01org/cloud-neard) NFC application.
+* [cloud-dLeyna](https://github.com/01org/cloud-dleyna) DLNA application.
+* [telerender](https://github.com/01org/telerender) DLNA web browser extension.
+
