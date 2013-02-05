@@ -19,7 +19,7 @@ Connection to the cloudeebus.py server. Returns nothing.
 Returns a `cloudeebus.BusConnection` object holding a connection to the Session bus.
 
 #### `cloudeebus.SystemBus()`
-Returns a `cloudeebus.BusConnection` object holding a connection to the Session bus.
+Returns a `cloudeebus.BusConnection` object holding a connection to the System bus.
 
 #### `cloudeebus.log(message)`
 Does nothing. Replace by your custom method to display internal error messages, for instance: 
