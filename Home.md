@@ -26,10 +26,11 @@ The slides include a live demo. This one doesn't have creds and whitelist files 
 
 	cloudeebus.py -d -o -p 9001
 
-### [cloud-neard](http://01org.github.com/cloud-neard) NFC application.
+### [cloud-neard](http://01org.github.com/cloud-neard) NFC application. ([wiki](https://github.com/01org/cloud-neard/wiki))
 	cloudeebus.py -d -c ./js/lib/config/CREDENTIALS -w ./js/lib/config/WHITELIST
 
-### [cloud-dLeyna](http://01org.github.com/cloud-dleyna) DLNA application.
+### [cloud-dLeyna](http://01org.github.com/cloud-dleyna) DLNA application. ([wiki](https://github.com/01org/cloud-dleyna/wiki))
+
 	cloudeebus.py -d -c ./js/lib/config/CREDENTIALS -w ./js/lib/config/WHITELIST
 
 ### [telerender](https://github.com/01org/telerender) DLNA web browser extension.
