@@ -32,7 +32,7 @@ Does nothing. Replace by your custom method to display internal error messages, 
 ### cloudeebus.BusConnection
 
 #### `getObject(busName, objectPath, introspectCB, errorCB)`
-Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be registered for DBus signals.  
+Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be registered for DBus signals. 
 
 `busName` : DBus service, for instance `org.gnome.ScreenSaver`  
 `objectPath` : Object for which to get the proxy, for instance `/`  
@@ -55,6 +55,11 @@ If the object is introspected, the method can be called directly by its name, fo
 `obj.SetActive(true)`  
  instead of:  
 `obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true])`
+
+#### `getInterface(ifName)`
+Use on introspected objects. Returns a version of this `cloudeebus.ProxyObject` with only attributes and methods of interface which name is passed as parameter. This is useful if the object implements interfaces with conflicting method or attribute names.
+`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
+Interface objects are stored in the `interfaceProxies` dictionary. Iterate on the dictionary to get interfaces name.
 
 #### `connectToSignal(ifName, signal, successCB, errorCB)`
 Connects the proxy object to a DBus signal. Returns nothing.  
