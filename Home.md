@@ -16,9 +16,9 @@ Developing with Cloudeebus. How to develop a web app, or implement a web API on 
 Running the server with credentials and a services whitelist, accessing the Javascript API using a manifest.
 
 ## Live demos and applications
-Commands for running the cloudeebus server from the following live demos and applications main folder, traces enabled:
+Below the live demos url are the commands for running the cloudeebus server from the following live demos and applications main folder, traces enabled. Change the host and port parameters in the url to run cloudeebus on another server.
 
-### [cloudeebus](http://01org.github.com/cloudeebus) live demo.
+### [cloudeebus](http://01org.github.com/cloudeebus/index.html?host=127.0.0.1&port=9000) live demo.
 	cloudeebus.py -d -c ./doc/sample/CREDENTIALS -w ./doc/sample/WHITELIST
 
 ### [FOSDEM2013](http://01org.github.com/cloudeebus/FOSDEM2013) slides on Cloudeebus.
@@ -26,10 +26,10 @@ The slides include a live demo. This one doesn't have creds and whitelist files 
 
 	cloudeebus.py -d -o -p 9001
 
-### [cloud-neard](http://01org.github.com/cloud-neard) NFC application. ([wiki](https://github.com/01org/cloud-neard/wiki))
+### [cloud-neard](http://01org.github.com/cloud-neard/index.html?host=127.0.0.1&port=9000) NFC application. ([wiki](https://github.com/01org/cloud-neard/wiki))
 	cloudeebus.py -d -c ./js/lib/config/CREDENTIALS -w ./js/lib/config/WHITELIST
 
-### [cloud-dLeyna](http://01org.github.com/cloud-dleyna) DLNA application. ([wiki](https://github.com/01org/cloud-dleyna/wiki))
+### cloud-dLeyna DLNA [test application](http://01org.github.com/cloud-dleyna/index.html?host=127.0.0.1&port=9000) and [mobile DMC](http://01org.github.com/cloud-dleyna/dmc/index.html?host=127.0.0.1&port=9000). ([wiki](https://github.com/01org/cloud-dleyna/wiki))
 
 	cloudeebus.py -d -c ./js/lib/config/CREDENTIALS -w ./js/lib/config/WHITELIST
 
