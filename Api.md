@@ -58,6 +58,7 @@ If the object is introspected, the method can be called directly by its name, fo
 
 #### `getInterface(ifName)`
 Use on introspected objects. Returns a version of this `cloudeebus.ProxyObject` with only attributes and methods of interface which name is passed as parameter. This is useful if the object implements interfaces with conflicting method or attribute names.
+
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 Interface objects are stored in the `interfaceProxies` dictionary. Iterate on the dictionary to get interfaces name.
 
