@@ -38,4 +38,8 @@ No live demo for this one, this is an extension not a web page. Install the exte
 
 	cloudeebus.py -d -c ./server/CREDENTIALS -w ./server/WHITELIST
 
+## Packaged distributions
 
+### Python installer on [PyPI](https://pypi.python.org/pypi/cloudeebus)
+
+### node.js version with [npm](https://npmjs.org/package/cloudeebus) 
