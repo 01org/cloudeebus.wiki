@@ -21,7 +21,7 @@ Below the live demos url are the commands for running the cloudeebus server from
 ### [cloudeebus](http://01org.github.com/cloudeebus/index.html?host=127.0.0.1&port=9000) live demo.
 	cloudeebus.py -d -c ./doc/sample/CREDENTIALS -w ./doc/sample/WHITELIST
 
-### [FOSDEM2013](http://01org.github.com/cloudeebus/FOSDEM2013) slides on Cloudeebus.
+### [FOSDEM2013](https://fosdem.org/2013/schedule/event/cloudeebus/) slides(http://01org.github.com/cloudeebus/FOSDEM2013) on Cloudeebus.
 The slides include a live demo. This one doesn't have creds and whitelist files so it can be run from any folder.
 
 	cloudeebus.py -d -o -p 9001
