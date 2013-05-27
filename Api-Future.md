@@ -74,6 +74,8 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `signal` : Name of the signal to register for, for instance `ActiveChanged`  
 
+### cloudeebus.Future
+Implementation of [W3C specifications](http://dom.spec.whatwg.org/#futures)
 
 ## Example
 The following example locks the screen. No manifest is passed, so the server must be executed in `--opendoor` mode:  
