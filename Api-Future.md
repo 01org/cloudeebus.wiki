@@ -42,14 +42,12 @@ Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be regi
 
 ### cloudeebus.ProxyObject
 
-#### `callMethod(ifName, method, args, successCB, errorCB)`  
-Calls a DBus method on the proxy object. Returns nothing.  
+#### `callMethod(ifName, method, args)`  
+Calls a DBus method on the proxy object. Returns `cloudeebus.Future`.
 
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `method` : Name of the method to call, for instance `SetActive`  
 `args` : Argument list for the method, for instance `[true]`  
-`successCB` : Optional callback fired when method is completed successfully, takes the dbus method results for arguments.  
-`errorCB` : Optional callback fired on error, takes error message string for argument.  
 
 If the object is introspected, the method can be called directly by its name, for instance in the example above, callbacks omitted:  
 `obj.SetActive(true)`  
