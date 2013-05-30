@@ -18,7 +18,7 @@ The following example locks the screen. No manifest is passed, so the server mus
 `cloudeebus.py --debug --opendoor` 
 
 
-The Javascript code connects to cloudeebus without a manifest, gets an introspected proxy for the screen saver root object on the session bus, and locks the screen.
+The Javascript code connects to cloudeebus without a manifest, gets an introspected proxy for the screen saver root object on the session bus, and locks the screen. The success/error callbacks are setted with the method 'then' from the DOMRequest interface.
 
 	function connectSuccess() {
 		var bus = cloudeebus.SessionBus();
