@@ -1,6 +1,6 @@
 ## Javascript API
 
-Following is a brief description of the cloudeebus Javascript Request interface and its method. This API is designed to be somewhat similar to the [The DOMRequest interface](http://www.w3.org/2012/sysapps/runtime/#domrequest-interface).
+Following is a brief description of the cloudeebus Javascript Request interface and its method. This API is designed to be somewhat similar to the [DOMRequest interface](http://www.w3.org/2012/sysapps/runtime/#domrequest-interface).
 
 ### cloudeebus.Request
 
