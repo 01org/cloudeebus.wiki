@@ -1,43 +1,35 @@
 ## Javascript API
 
-Following is a brief description of the cloudeebus Javascript Future interface and threre method. These APIs is designed to be somewhat similar to the [DOMFuture interface](http://dom.spec.whatwg.org/#futures).
+Following is a brief description of the cloudeebus Javascript Future interface and there methods. These APIs is designed to be somewhat similar to the [DOMFuture interface](http://dom.spec.whatwg.org/#futures). It is not directly used by the developer using cloudeebus js library because it is indirectly remapped by [cloudeebus.proxyObject](https://github.com/fpaut/cloudeebus/wiki/Api#cloudeebusproxyobject).
 
-### cloudeebus.Request
+### `cloudeebus.Future(init)`
+Creates a new cloudeebus.Future. The init callback is passed the associated resolver. If the callback throws an exception, the future's associated resolver's reject is run with the thrown exception.
 
-There is the implementation of the [DOMFuture interface](http://dom.spec.whatwg.org/#futures) in cloudeebus and only used by [cloudeebus.ProxyObject.callMethod](https://github.com/fpaut/cloudeebus/wiki/Api#callmethodifname-method-args-successcb-errorcb). It is not directly used by the developer using cloudeebus js library because it is indirectly remapped by [cloudeebus.proxyObject](https://github.com/fpaut/cloudeebus/wiki/Api#cloudeebusproxyobject).
+### `newFuture = cloudeebus.Future.then([acceptCallback [, rejectCallback]])`
+Appends callbacks to cloudeebus.Future of which one will be invoked with cloudeebus.Future's result.  
+`acceptCallback` : callback fired when the cloudeebus method succeeds. Arguments depends on method.  
+`rejectCallback` : callback fired when the cloudeebus method fails, takes error message string for argument.  
 
-#### `cloudeebus.Request.then(successCB, errorCB)`
-Set the success/error callbacks of the cloudeebus method using the DOMRequest interface
-`successCB` : callback fired when the cloudeebus method succeeds. Arguments depends on method.
-`errorCB` : callback fired when the cloudeebus method fails, takes error message string for argument.  
+### `newFuture = cloudeebus.Future.catch([rejectCallback])`  
+Identical to invoking cloudeebus.Future.then(undefined, rejectCallback). 
 
+### `cloudeebus.Future.done([acceptCallback [, rejectCallback]])`  
+ Appends callbacks to cloudeebus.Future of which one will be invoked with cloudeebus.Future's result.
 
-## Example
-The following example locks the screen. No manifest is passed, so the server must be executed in `--opendoor` mode:  
+### `cloudeebus.Future.accept(value)`
+Returns a cloudeebus.Future that is accepted with result value. 
 
-`cloudeebus.py --debug --opendoor` 
+### `cloudeebus.Future.resolve(value)`
+Returns a cloudeebus.Future that depends upon value. 
 
+### `cloudeebus.Future.reject(value)`
+Returns a cloudeebus.Future that is rejected with result value. 
 
-The Javascript code connects to cloudeebus without a manifest, gets an introspected proxy for the screen saver root object on the session bus, and locks the screen. The success/error callbacks are setted with the method 'then' from the DOMRequest interface.
+### `cloudeebus.Future.any(values)`
+Returns a cloudeebus.Future that is accepted or rejected when any of values is either accepted or rejected. 
 
-	function connectSuccess() {
-		var bus = cloudeebus.SessionBus();
-		bus.getObject("org.gnome.ScreenSaver", "/", lock);
-	}
-	
-	function lockSuccess() {
-                cloudeebus.log('Device successfully locked');
-	}
-	
-	function lockFail(error) {
-                cloudeebus.log('Lock fails!');
-	}
-	
-	function lock(proxy) {
-		proxy.SetActive(true).then(lockSuccess, lockFail);
-	}
-	
-	cloudeebus.connect("ws://localhost:9000", null, connectSuccess);
+### `cloudeebus.Future.every(values)`
+Returns a cloudeebus.Future that is accepted or rejected when all values are accepted or any is rejected. 
 
-
-
+### `cloudeebus.Future.some(values)`
+Returns a cloudeebus.Future that is accepted or rejected when one of values is accepted or all are rejected. 
