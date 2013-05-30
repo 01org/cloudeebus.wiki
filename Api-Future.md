@@ -1,6 +1,6 @@
 ## Javascript API
 
-Following is a brief description of the cloudeebus Javascript Future interface and there methods. These APIs is designed to be somewhat similar to the [DOMFuture interface](http://dom.spec.whatwg.org/#futures). It is not directly used by the developer using cloudeebus js library because it is indirectly remapped by [cloudeebus.proxyObject](https://github.com/fpaut/cloudeebus/wiki/Api#cloudeebusproxyobject).
+Following is a brief description of the cloudeebus Javascript Future interface and there methods. These APIs are designed to be somewhat similar to the [DOMFuture interface](http://dom.spec.whatwg.org/#futures). It is not directly used by the developer using cloudeebus js library because it is indirectly remapped by [cloudeebus.proxyObject](https://github.com/fpaut/cloudeebus/wiki/Api#cloudeebusproxyobject).
 
 ### `cloudeebus.Future(init)`
 Creates a new cloudeebus.Future. The init callback is passed the associated resolver. If the callback throws an exception, the future's associated resolver's reject is run with the thrown exception.
