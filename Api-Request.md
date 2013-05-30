@@ -4,7 +4,7 @@ Following is a brief description of the cloudeebus Javascript Request interface 
 
 ### cloudeebus.Request
 
-There is the implementation of [The DOMRequest interface](http://www.w3.org/2012/sysapps/runtime/#domrequest-interface) in cloudeebus and only used by [cloudeebus.ProxyObject.callMethod](https://github.com/fpaut/cloudeebus/wiki/Api#callmethodifname-method-args-successcb-errorcb). It is not directly used by the developer using cloudeebus js library because it is indirectly remapped by [cloudeebus.proxyObject](https://github.com/fpaut/cloudeebus/wiki/Api#cloudeebusproxyobject).
+There is the implementation of the [DOMRequest interface](http://www.w3.org/2012/sysapps/runtime/#domrequest-interface) in cloudeebus and only used by [cloudeebus.ProxyObject.callMethod](https://github.com/fpaut/cloudeebus/wiki/Api#callmethodifname-method-args-successcb-errorcb). It is not directly used by the developer using cloudeebus js library because it is indirectly remapped by [cloudeebus.proxyObject](https://github.com/fpaut/cloudeebus/wiki/Api#cloudeebusproxyobject).
 
 #### `cloudeebus.Request.then(successCB, errorCB)`
 Set the success/error callbacks of the cloudeebus method using the DOMRequest interface
