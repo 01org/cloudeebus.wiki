@@ -36,10 +36,11 @@ Try to create your own Named Services across DBus. Return a [ DOMFuture ](http:/
 `serviceName` : your own Named DBus Service requested.
 
 #### cloudeebus.BusConnection.addService(serviceName).[then](http://dom.spec.whatwg.org/#dom-future-then)(successCB, errorCB)
-`successCB` : callback fired when service creation succeeds, takes the service object created for argument on which agents could be added.
+`successCB` : callback fired when service creation succeeds, takes the service object created for argument on which agents could be added. This same reference can be accessed with member 'service' of cloudeebus.BusConnection (<=> cloudeebus.BusConnection.service)
 `errorCB` : callback fired when service creation fails, takes error message string for argument.  
 
 
+### cloudeebus.Service
 
 ####################################################################################################
 ####################################################################################################
