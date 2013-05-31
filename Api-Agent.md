@@ -35,12 +35,25 @@ Does nothing. Replace by your custom method to display internal error messages, 
 Attempt to create your own Named Services across DBus. Return a [ DOMFuture ](http://dom.spec.whatwg.org/#futures) and could be used to set optional success and error callbacks using the method [then](http://dom.spec.whatwg.org/#dom-future-then)(successCB, errorCB).  
 `serviceName` : your own Named DBus Service requested.
 
-#### cloudeebus.BusConnection.addService(serviceName).[then](http://dom.spec.whatwg.org/#dom-future-then)(successCB, errorCB)
+#### `cloudeebus.BusConnection.addService(serviceName).[then](http://dom.spec.whatwg.org/#dom-future-then)(successCB, errorCB)`
 `successCB` : callback fired when service creation succeeds, takes the [cloudeebus.service](https://github.com/fpaut/cloudeebus/wiki/Api-Agent#cloudeebusservice) object created for argument on which agents could be added. This same reference can be accessed with member 'service' of cloudeebus.BusConnection (<=> cloudeebus.BusConnection.service).  
 `errorCB` : callback fired when service creation fails, takes error message string for argument.  
 
+#### `cloudeebus.BusConnection.removeService(serviceName, successCB, errorCB)`
+Remove the service `serviceName` from DBus bus.  
+`successCB` : callback fired when removing service succeeds, takes no argument.  
+`errorCB` : callback fired when removing service creation fails, takes error message string for argument.  
+
 
 ### cloudeebus.Service
+The 'class' object holding the DBus service.
+
+#### `cloudeebus.Service.addAgent(objectPath, xmlTemplate, objectJS, successCB, errorCB)`
+Attempt to create an agent attached to the cloudeebus.Service object.
+
+`successCB` : callback fired when agent creation succeeds, takes the objectPath of the agent created for argument.  
+`errorCB` : callback fired when agent creation fails, takes error message string for argument.  
+
 
 ####################################################################################################
 ####################################################################################################
