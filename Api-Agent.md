@@ -35,7 +35,7 @@ Does nothing. Replace by your custom method to display internal error messages, 
 Attempt to create your own Named Services across DBus. Return a [ DOMFuture ](http://dom.spec.whatwg.org/#futures) and could be used to set optional success and error callbacks using the method [then](http://dom.spec.whatwg.org/#dom-future-then)(successCB, errorCB).  
 `serviceName` : your own Named DBus Service requested.
 
-#### `cloudeebus.BusConnection.addService(serviceName).[then](http://dom.spec.whatwg.org/#dom-future-then)(successCB, errorCB)`
+#### `cloudeebus.BusConnection.addService(serviceName).`[then](http://dom.spec.whatwg.org/#dom-future-then)`(successCB, errorCB)`
 `successCB` : callback fired when service creation succeeds, takes the [cloudeebus.service](https://github.com/fpaut/cloudeebus/wiki/Api-Agent#cloudeebusservice) object created for argument on which agents could be added. This same reference can be accessed with member 'service' of cloudeebus.BusConnection (<=> cloudeebus.BusConnection.service).  
 `errorCB` : callback fired when service creation fails, takes error message string for argument.  
 
