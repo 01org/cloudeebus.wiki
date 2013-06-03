@@ -1,3 +1,4 @@
+*** 
 # Javascript objects and interfaces
 
 Following is a brief description of the cloudeebus Javascript objects and their methods. This API is designed to be somewhat similar to the higher level [dbus-python APIs](http://dbus.freedesktop.org/doc/dbus-python/api/). All asynchronous methods take optional success and error callbacks.
@@ -9,6 +10,14 @@ Following is a brief description of the cloudeebus Javascript objects and their 
 
 There is one global instance of the `cloudeebus` object created when `cloudeebus.js` is loaded.
  It manages the initial connection to the server, and holds the Session and System bus connection.
+
+
+### Attributes
+`version` : current version of the Javascript library  
+`minVersion` : minimum supported version of the Python server
+
+
+### Methods
 
 #### `cloudeebus.connect(uri, manifest, successCB, errorCB)`
 Connection to the cloudeebus.py server. Returns nothing.  
@@ -39,6 +48,9 @@ A `BusConnection` object holds a connection to the Session bus or the System bus
 
 	var bus = cloudeebus.SessionBus();
 
+
+### Methods
+
 #### `getObject(busName, objectPath, introspectCB, errorCB)`
 Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be registered for DBus signals. 
 
@@ -55,14 +67,22 @@ A `ProxyObject` is a proxy to a remote DBus objects, with its methods and attrib
 
 	var obj = bus.getObject("org.gnome.ScreenSaver", "/");
 
-#### `callMethod(ifName, method, args, successCB, errorCB)`  
-Calls a DBus method on the proxy object. Returns nothing.  
+
+### Attributes
+`busName` : DBus service for this object.  
+`objectPath` : DBus path for this object.  
+`interfaceProxies` : Dictionary of `cloudeebus.ProxyObject` objects indexed by interfaces.  
+
+If the object is introspected, it also has the DBus Properties of the remote object as attributes.
+
+### Methods
+
+#### `callMethod(ifName, method, args)`  
+Calls a DBus method on the proxy object. Returns a `cloudeebus.Future` object.  
 
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `method` : Name of the method to call, for instance `SetActive`  
 `args` : Argument list for the method, for instance `[true]`  
-`successCB` : Optional callback fired when method is completed successfully, takes the dbus method results for arguments.  
-`errorCB` : Optional callback fired on error, takes error message string for argument.  
 
 If the object is introspected, i.e. if a `introspectCB` callback was passed to `bus.getObject` then the method can be called directly by its name, for instance in the example above, callbacks omitted:  
 `obj.SetActive(true)`  
@@ -90,9 +110,15 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 `signal` : Name of the signal to register for, for instance `ActiveChanged`  
 
 
+
 ***
 ## `cloudeebus.Future(init)` Interface
 Creates a new cloudeebus.Future. The init callback is passed the associated resolver. If the callback throws an exception, the future's associated resolver's reject is run with the thrown exception.
+
+### Attributes
+
+
+### Methods
 
 ### `newFuture = cloudeebus.Future.then([acceptCallback [, rejectCallback]])`
 Appends callbacks to cloudeebus.Future of which one will be invoked with cloudeebus.Future's result.  

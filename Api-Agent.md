@@ -1,3 +1,4 @@
+*** 
 # Javascript objects and interfaces
 
 Following is a brief description of the cloudeebus Javascript objects and their methods. This API is designed to be somewhat similar to the higher level [dbus-python APIs](http://dbus.freedesktop.org/doc/dbus-python/api/). All asynchronous methods take optional success and error callbacks.
@@ -9,6 +10,14 @@ Following is a brief description of the cloudeebus Javascript objects and their 
 
 There is one global instance of the `cloudeebus` object created when `cloudeebus.js` is loaded.
  It manages the initial connection to the server, and holds the Session and System bus connection.
+
+
+### Attributes
+`version` : current version of the Javascript library  
+`minVersion` : minimum supported version of the Python server
+
+
+### Methods
 
 #### `cloudeebus.connect(uri, manifest, successCB, errorCB)`
 Connection to the cloudeebus.py server. Returns nothing.  
@@ -39,6 +48,9 @@ A `BusConnection` object holds a connection to the Session bus or the System bus
 
 	var bus = cloudeebus.SessionBus();
 
+
+### Methods
+
 #### `getObject(busName, objectPath, introspectCB, errorCB)`
 Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be registered for DBus signals. 
 
@@ -67,6 +79,16 @@ Remove the service `serviceName` from DBus bus.
 A `ProxyObject` is a proxy to a remote DBus objects, with its methods and attributes, for instance:
 
 	var obj = bus.getObject("org.gnome.ScreenSaver", "/");
+
+
+### Attributes
+`busName` : DBus service for this object.  
+`objectPath` : DBus path for this object.  
+`interfaceProxies` : Dictionary of `cloudeebus.ProxyObject` objects indexed by interfaces.  
+
+If the object is introspected, it also has the DBus Properties of the remote object as attributes.
+
+### Methods
 
 #### `callMethod(ifName, method, args, successCB, errorCB)`  
 Calls a DBus method on the proxy object. Returns nothing.  
@@ -105,6 +127,10 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 
 ## `cloudeebus.Service` Interface
 The 'class' object holding the DBus service.
+
+### Attributes
+
+### Methods
 
 #### `cloudeebus.Service.addAgent(objectPath, xmlTemplate, objectJS, successCB, errorCB)`
 Attempt to create an agent attach it to the cloudeebus.Service object.  
@@ -202,6 +228,7 @@ The Javascript code connects to cloudeebus without a manifest, create a DBus ser
 	}
 	
 	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
+
 
 
 
