@@ -78,12 +78,12 @@ Use on introspected objects. Returns a version of this `cloudeebus.ProxyObject` 
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 Interface objects are stored in the `interfaceProxies` dictionary. Iterate on the dictionary to get interfaces name.
 
-#### `connectToSignal(ifName, signal, successCB, errorCB)`
+#### `connectToSignal(ifName, signal, handlerCB, errorCB)`
 Connects the proxy object to a DBus signal. Returns nothing.  
 
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `signal` : Name of the signal to register for, for instance `ActiveChanged`  
-`successCB` : callback fired when the signal is emitted takes the dbus signal data for arguments.  
+`handlerCB` : Signal handler callback, fired when the signal is emitted. Takes the dbus signal data for arguments.  
 `errorCB` : Optional callback fired on error, takes error message string for argument.  
 
 #### `disconnectSignal(ifName, signal)`
