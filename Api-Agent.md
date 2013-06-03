@@ -1,11 +1,11 @@
 ## Javascript API
 
-Following is a brief description of the cloudeebus Javascript objects and their methods for creating a DBus server. This API is designed to be somewhat similar to the Service-side D-Bus higher level [dbus-python APIs](http://dbus.freedesktop.org/doc/dbus-python/api/toc-dbus.decorators-module.html). All asynchronous methods take optional success and error callbacks.
+Following is a brief description of the cloudeebus Javascript objects and their methods. This API is designed to be somewhat similar to the higher level [dbus-python APIs](http://dbus.freedesktop.org/doc/dbus-python/api/). All asynchronous methods take optional success and error callbacks.
 
 ### cloudeebus
 
 There is one global instance of the `cloudeebus` object created when `cloudeebus.js` is loaded.
- It manages the initial connection to the DBus, and holds the Session and System bus connection.
+ It manages the initial connection to the server, and holds the Session and System bus connection.
 
 #### `cloudeebus.connect(uri, manifest, successCB, errorCB)`
 Connection to the cloudeebus.py server. Returns nothing.  
@@ -31,6 +31,14 @@ Does nothing. Replace by your custom method to display internal error messages, 
 
 ### cloudeebus.BusConnection
 
+#### `getObject(busName, objectPath, introspectCB, errorCB)`
+Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be registered for DBus signals. 
+
+`busName` : DBus service, for instance `org.gnome.ScreenSaver`  
+`objectPath` : Object for which to get the proxy, for instance `/`  
+`introspectCB` : Optional callback. If passed, the object is populated with its methods and attributes and passed to the callback as argument.  
+`errorCB` : Optional callback fired on introspection error, takes error message string for argument. 
+
 #### `cloudeebus.BusConnection.addService(serviceName)`
 Attempt to create your own Named Services across DBus. Return a [ DOMFuture ](http://dom.spec.whatwg.org/#futures) and could be used to set optional success and error callbacks using the method [then](https://github.com/fpaut/cloudeebus/wiki/_preview#cloudeebusbusconnectionaddserviceservicenamethensuccesscb-errorcb)(successCB, errorCB).  
 `serviceName` : your own Named DBus Service requested.
@@ -44,6 +52,45 @@ Set Success/Error callbacks on method 'addService'.
 Remove the service `serviceName` from DBus bus.  
 `successCB` : callback fired when removing service succeeds, takes no argument.  
 `errorCB` : callback fired when removing service creation fails, takes error message string for argument.  
+
+
+
+
+### cloudeebus.ProxyObject
+
+#### `callMethod(ifName, method, args, successCB, errorCB)`  
+Calls a DBus method on the proxy object. Returns nothing.  
+
+`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
+`method` : Name of the method to call, for instance `SetActive`  
+`args` : Argument list for the method, for instance `[true]`  
+`successCB` : Optional callback fired when method is completed successfully, takes the dbus method results for arguments.  
+`errorCB` : Optional callback fired on error, takes error message string for argument.  
+
+If the object is introspected, the method can be called directly by its name, for instance in the example above, callbacks omitted:  
+`obj.SetActive(true)`  
+ instead of:  
+`obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true])`
+
+#### `getInterface(ifName)`
+Use on introspected objects. Returns a version of this `cloudeebus.ProxyObject` with only attributes and methods of interface which name is passed as parameter. This is useful if the object implements interfaces with conflicting method or attribute names.
+
+`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
+Interface objects are stored in the `interfaceProxies` dictionary. Iterate on the dictionary to get interfaces name.
+
+#### `connectToSignal(ifName, signal, successCB, errorCB)`
+Connects the proxy object to a DBus signal. Returns nothing.  
+
+`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
+`signal` : Name of the signal to register for, for instance `ActiveChanged`  
+`successCB` : callback fired when the signal is emitted takes the dbus signal data for arguments.  
+`errorCB` : Optional callback fired on error, takes error message string for argument.  
+
+#### `disconnectSignal(ifName, signal)`
+Disconnects the proxy object from a DBus signal. Returns nothing.  
+
+`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
+`signal` : Name of the signal to register for, for instance `ActiveChanged`  
 
 
 ### cloudeebus.Service
