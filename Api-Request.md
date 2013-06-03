@@ -114,7 +114,15 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 ***
 ## `cloudeebus.Request` Interface
 
-This is an implementation of the [DOMRequest interface](http://www.w3.org/2012/sysapps/runtime/#domrequest-interface) in cloudeebus and only used by [cloudeebus.ProxyObject.callMethod](https://github.com/fpaut/cloudeebus/wiki/Api#callmethodifname-method-args-successcb-errorcb). It is not directly used by the developer using cloudeebus js library because it is indirectly remapped by [cloudeebus.proxyObject](https://github.com/fpaut/cloudeebus/wiki/Api#cloudeebusproxyobject).
+This is an implementation of the [DOMRequest interface](http://www.w3.org/2012/sysapps/runtime/#domrequest-interface) returned by [cloudeebus.ProxyObject.callMethod](https://github.com/01org/cloudeebus/wiki/Api-Request#callmethodifname-method-args). The `then` method can be used to set callbacks right on an asynchronous call result, for instance:
+
+	obj.SetActive(true).then(successCB, errorCB);
+
+is equivalent to:
+
+	var req = obj.SetActive(true);
+	req.onsuccess = successCB;
+	req.onerror = errorCB;
 
 ### Attributes
 `readyState` : "pending", or "done"  
@@ -126,9 +134,9 @@ This is an implementation of the [DOMRequest interface](http://www.w3.org/2012/s
 ### Methods
 
 #### `then(successCB, errorCB)`
-Sets the onsuccess / onerror callbacks of the proxy method returning this `cloudeebus.Request` object.  
-`successCB` : callback fired when the cloudeebus method succeeds. Arguments depends on method.   
-`errorCB` : callback fired when the cloudeebus method fails, takes error message string for argument.  
+Sets the `onsuccess` / `onerror` callbacks of this `cloudeebus.Request` object.  
+`successCB` : callback fired when the proxy method call succeeds. Arguments depends on method.   
+`errorCB` : callback fired when the proxy method call fails, takes error message string for argument.  
 
 
 # Example
