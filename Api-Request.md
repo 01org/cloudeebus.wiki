@@ -1,11 +1,11 @@
-## Javascript objects and interfaces
+# Javascript objects and interfaces
 
 Following is a brief description of the cloudeebus Javascript objects and their methods. This API is designed to be somewhat similar to the higher level [dbus-python APIs](http://dbus.freedesktop.org/doc/dbus-python/api/). All asynchronous methods take optional success and error callbacks.
 
 
 
 ***
-### `cloudeebus` Object
+## `cloudeebus` Object
 
 There is one global instance of the `cloudeebus` object created when `cloudeebus.js` is loaded.
  It manages the initial connection to the server, and holds the Session and System bus connection.
@@ -33,7 +33,7 @@ Does nothing. Replace by your custom method to display internal error messages, 
 
 
 ***
-### `cloudeebus.BusConnection` Interface
+## `cloudeebus.BusConnection` Interface
 
 A `BusConnection` object holds a connection to the Session bus or the System bus, for instance:  
 
@@ -49,7 +49,7 @@ Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be regi
 
 
 ***
-### `cloudeebus.ProxyObject` Interface
+## `cloudeebus.ProxyObject` Interface
 
 A `ProxyObject` is a proxy to a remote DBus objects, with its methods and attributes, for instance:
 
@@ -90,8 +90,9 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 `signal` : Name of the signal to register for, for instance `ActiveChanged`  
 
 
+
 ***
-### `cloudeebus.Request` Interface
+## `cloudeebus.Request` Interface
 
 There is the implementation of the [DOMRequest interface](http://www.w3.org/2012/sysapps/runtime/#domrequest-interface) in cloudeebus and only used by [cloudeebus.ProxyObject.callMethod](https://github.com/fpaut/cloudeebus/wiki/Api#callmethodifname-method-args-successcb-errorcb). It is not directly used by the developer using cloudeebus js library because it is indirectly remapped by [cloudeebus.proxyObject](https://github.com/fpaut/cloudeebus/wiki/Api#cloudeebusproxyobject).
 
@@ -101,10 +102,10 @@ Set the success/error callbacks of the cloudeebus method using the DOMRequest in
 `errorCB` : callback fired when the cloudeebus method fails, takes error message string for argument.  
 
 
-## Example
-The following example locks the screen. No manifest is passed, so the server must be executed in `--opendoor` mode:  
+# Example
+The following example locks the screen. No manifest is passed, so the server must be executed in `--opendoor` mode, for instance:  
 
-`cloudeebus.py --debug --opendoor` 
+	cloudeebus.py --debug --opendoor --port=9001
 
 
 The Javascript code connects to cloudeebus without a manifest, gets an introspected proxy for the screen saver root object on the session bus, and locks the screen. The success/error callbacks are setted with the method 'then' from the DOMRequest interface.
@@ -126,7 +127,7 @@ The Javascript code connects to cloudeebus without a manifest, gets an introspec
 		proxy.SetActive(true).then(lockSuccess, lockFail);
 	}
 	
-	cloudeebus.connect("ws://localhost:9000", null, connectSuccess);
+	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
 
 
 

@@ -1,11 +1,11 @@
-## Javascript objects and interfaces
+# Javascript objects and interfaces
 
 Following is a brief description of the cloudeebus Javascript objects and their methods. This API is designed to be somewhat similar to the higher level [dbus-python APIs](http://dbus.freedesktop.org/doc/dbus-python/api/). All asynchronous methods take optional success and error callbacks.
 
 
 
 ***
-### `cloudeebus` Object
+## `cloudeebus` Object
 
 There is one global instance of the `cloudeebus` object created when `cloudeebus.js` is loaded.
  It manages the initial connection to the server, and holds the Session and System bus connection.
@@ -33,7 +33,7 @@ Does nothing. Replace by your custom method to display internal error messages, 
 
 
 ***
-### `cloudeebus.BusConnection` Interface
+## `cloudeebus.BusConnection` Interface
 
 A `BusConnection` object holds a connection to the Session bus or the System bus, for instance:  
 
@@ -62,7 +62,7 @@ Remove the service `serviceName` from DBus bus.
 `errorCB` : callback fired when removing service creation fails, takes error message string for argument.  
 
 ***
-### `cloudeebus.ProxyObject` Interface
+## `cloudeebus.ProxyObject` Interface
 
 A `ProxyObject` is a proxy to a remote DBus objects, with its methods and attributes, for instance:
 
@@ -103,7 +103,7 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 `signal` : Name of the signal to register for, for instance `ActiveChanged`  
 
 
-### `cloudeebus.Service` Interface
+## `cloudeebus.Service` Interface
 The 'class' object holding the DBus service.
 
 #### `cloudeebus.Service.addAgent(objectPath, xmlTemplate, objectJS, successCB, errorCB)`
@@ -122,12 +122,12 @@ Attempt to remove an agent attached to the cloudeebus.Service object.
 
 
 
-## Example
+# Example
 The following example create a sample DBus service and the Javascript object linked with. 
 
-No manifest is passed, so the server must be executed in `--opendoor` mode:  
+No manifest is passed, so the server must be executed in `--opendoor` mode, for instance:  
 
-`cloudeebus.py --debug --opendoor` 
+	cloudeebus.py --debug --opendoor --port=9001
 
 
 The Javascript code connects to cloudeebus without a manifest, create a DBus service and add two same agent (one interface/one method/one signal) with two Javascript objects linked (and show two kind of implementation of Javascript objects).
@@ -201,7 +201,7 @@ The Javascript code connects to cloudeebus without a manifest, create a DBus ser
 		bus.addService("org.cloudeebus.Sample").then(addAgents, errorCB);
 	}
 	
-	cloudeebus.connect("ws://localhost:9000", null, connectSuccess);
+	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
 
 
 
