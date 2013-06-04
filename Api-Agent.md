@@ -125,6 +125,7 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 `signal` : Name of the signal to register for, for instance `ActiveChanged`  
 
 
+***
 ## `cloudeebus.Service` Interface
 The 'class' object holding the DBus service.
 
@@ -148,6 +149,7 @@ Attempt to remove an agent attached to the cloudeebus.Service object.
 
 
 
+***
 # Example
 The following example create a sample DBus service and the Javascript object linked with. 
 
