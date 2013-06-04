@@ -77,17 +77,18 @@ If the object is introspected, it also has the DBus Properties of the remote obj
 
 ### Methods
 
-#### `callMethod(ifName, method, args)`  
-Calls a DBus method on the proxy object. Returns a `cloudeebus.Future` object.  
+#### `callMethod(ifName, method, args, signature)`  
+Calls a DBus method on the proxy object. Returns a `cloudeebus.Request` object.  
 
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `method` : Name of the method to call, for instance `SetActive`  
 `args` : Argument list for the method, for instance `[true]`  
+`signature` : Optional [DBus signature](http://dbus.freedesktop.org/doc/dbus-specification.html#type-system) for the method, for instance `"b"`  
 
 If the object is introspected, i.e. if a `introspectCB` callback was passed to `bus.getObject` then the method can be called directly by its name, for instance in the example above, callbacks omitted:  
 `obj.SetActive(true)`  
  instead of:  
-`obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true])`
+`obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true], "b")`
 
 #### `getInterface(ifName)`
 Use on introspected objects. Returns a version of this `cloudeebus.ProxyObject` with only attributes and methods of interface which name is passed as parameter. This is useful if the object implements interfaces with conflicting method or attribute names.
