@@ -115,7 +115,7 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 ***
 ## `cloudeebus.Request` Interface
 
-This is an implementation of the [DOMRequest interface](http://www.w3.org/2012/sysapps/runtime/#domrequest-interface) returned by [cloudeebus.ProxyObject.callMethod](https://github.com/01org/cloudeebus/wiki/Api-Request#callmethodifname-method-args). The `then` method can be used to set callbacks right on an asynchronous call result, for instance:
+This is an implementation of the [DOMRequest interface](http://www.w3.org/2012/sysapps/runtime/#domrequest-interface) returned by [cloudeebus.ProxyObject.callMethod](#callmethodifname-method-args-signature). The `then` method can be used to set callbacks right on an asynchronous call result, for instance:
 
 	obj.SetActive(true).then(successCB, errorCB);
 
