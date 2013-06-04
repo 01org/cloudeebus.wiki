@@ -77,19 +77,18 @@ If the object is [introspected](http://dbus.freedesktop.org/doc/dbus-specificati
 
 ### Methods
 
-#### `callMethod(ifName, method, args, successCB, errorCB)`  
-Calls a DBus method on the proxy object. Returns nothing.  
+#### `callMethod(ifName, method, args, signature)`  
+Calls a DBus method on the proxy object. Returns a `cloudeebus.Request` object.  
 
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `method` : Name of the method to call, for instance `SetActive`  
 `args` : Argument list for the method, for instance `[true]`  
-`successCB` : Optional callback fired when method is completed successfully, takes the dbus method results for arguments.  
-`errorCB` : Optional callback fired on error, takes error message string for argument.  
+`signature` : Optional [DBus signature](http://dbus.freedesktop.org/doc/dbus-specification.html#type-system) for the method, for instance `"b"`  
 
 If the object is introspected then the method can be called directly by its name, for instance in the example above, callbacks omitted:  
 `obj.SetActive(true)`  
  instead of:  
-`obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true])`
+`obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true], "b")`
 
 #### `getInterface(ifName)`
 Use on introspected objects. Returns a version of this `cloudeebus.ProxyObject` with only attributes and methods of interface which name is passed as parameter. This is useful if the object implements interfaces with conflicting method or attribute names.
@@ -112,6 +111,107 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 `signal` : Name of the signal to register for, for instance `ActiveChanged`  
 
 
+***
+## `cloudeebus.Future` Interface
+This is an implementation of the [DOMFuture interface](http://dom.spec.whatwg.org/#futures) returned by [cloudeebus.ProxyObject.callMethod](Api#callmethodifname-method-args-signature). The `then` method can be used to set callbacks right on an asynchronous call result, for instance:
+
+	obj.SetActive(true).then(successCB, errorCB);
+
+is equivalent to:
+
+	var future = obj.SetActive(true);
+	future.then(successCB, errorCB);
+
+
+### Attributes
+`state` : "pending", "accepted" or "rejected"  
+`result` : method result if accepted, error message if rejected  
+
+
+### Constructor
+
+#### `cloudeebus.Future(function(resolver){})`
+The `cloudeebus.Future` constructor takes a callback as parameter, the argument of which is a [cloudeebus.FutureResolver](Api#cloudeebusfutureresolver-interface).
+
+
+### Methods
+
+#### `then(acceptCallback, rejectCallback)`
+Appends callbacks to the current `cloudeebus.Future` object. Returns a new `cloudeebus.Future` object in the context of which the callbacks will be executed.  
+
+`acceptCallback` : optional callback fired when the cloudeebus method succeeds. Arguments depends on method.  
+`rejectCallback` : optional callback fired when the cloudeebus method fails, takes error message string for argument.  
+
+#### `catch(rejectCallback)`  
+Identical to invoking `future.then(undefined, rejectCallback)`.   
+
+`rejectCallback` : optional callback fired when the cloudeebus method fails, takes error message string for argument.  
+
+#### `done(acceptCallback, rejectCallback)`  
+Appends callbacks to the current `cloudeebus.Future` object. Returns nothing.  
+
+`acceptCallback` : optional callback fired when the cloudeebus method succeeds. Arguments depends on method.  
+`rejectCallback` : optional callback fired when the cloudeebus method fails, takes error message string for argument.  
+
+
+### Static Methods
+
+#### `cloudeebus.Future.accept(value)`
+Returns a new `cloudeebus.Future` object that is accepted with result value. 
+
+`value` : any value.  
+
+#### `cloudeebus.Future.resolve(value)`
+Returns a new `cloudeebus.Future` object that is accepted or rejected depending upon value. 
+
+`value` : any value.  
+
+#### `cloudeebus.Future.reject(value)`
+Returns a new `cloudeebus.Future` object that is rejected with result value. 
+
+`value` : any value.  
+
+#### `cloudeebus.Future.any(values)`
+Returns a new `cloudeebus.Future` object that is accepted or rejected when any value is either accepted or rejected. 
+
+`values` : variable number of arguments containing any value.  
+
+#### `cloudeebus.Future.every(values)`
+Returns a new `cloudeebus.Future` object that is accepted or rejected when all values are accepted or any is rejected. 
+
+`values` : variable number of arguments containing any value.  
+
+#### `cloudeebus.Future.some(values)`
+Returns a new `cloudeebus.Future` object that is accepted or rejected when any value is accepted or all are rejected. 
+
+`values` : variable number of arguments containing any value.  
+
+
+***
+## `cloudeebus.FutureResolver` Interface
+
+
+
+### Attributes
+`resolved` : flag. Set when one of the `accept`, `resolve`, or `reject` methods is completed.
+
+### Methods
+
+#### `accept(value)`
+Associated `cloudeebus.Future` object is accepted with result value. 
+
+`value` : any value.  
+
+#### `resolve(value)`
+Associated `cloudeebus.Future` object is accepted or rejected depending upon value. 
+
+`value` : any value.  
+
+#### `reject(value)`
+Associated `cloudeebus.Future` object is rejected with result value. 
+
+`value` : any value.  
+
 
 ***
 # Example
@@ -120,19 +220,26 @@ The following example locks the screen. No manifest is passed, so the server mus
 	cloudeebus.py --debug --opendoor --port=9001
 
 
-The Javascript code connects to cloudeebus without a manifest, gets an introspected proxy for the screen saver root object on the session bus, and locks the screen.
+The Javascript code connects to cloudeebus without a manifest, gets an introspected proxy for the screen saver root object on the session bus, and locks the screen. The success/error callbacks are setted with the method 'then' from the DOMRequest interface.
 
 	function connectSuccess() {
 		var bus = cloudeebus.SessionBus();
 		bus.getObject("org.gnome.ScreenSaver", "/", lock);
 	}
 	
+	function lockSuccess() {
+                cloudeebus.log('Device successfully locked');
+	}
+	
+	function lockFail(error) {
+                cloudeebus.log('Lock fails!');
+	}
+	
 	function lock(proxy) {
-		proxy.SetActive(true);
+		proxy.SetActive(true).then(lockSuccess, lockFail);
 	}
 	
 	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
-
 
 
 
