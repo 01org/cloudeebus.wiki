@@ -78,7 +78,7 @@ If the object is [introspected](http://dbus.freedesktop.org/doc/dbus-specificati
 ### Methods
 
 #### `callMethod(ifName, method, args, signature)`  
-Calls a DBus method on the proxy object. Returns a `cloudeebus.Request` object.  
+Calls a DBus method on the proxy object. Returns a `cloudeebus.Future` object.  
 
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `method` : Name of the method to call, for instance `SetActive`  
@@ -220,7 +220,7 @@ The following example locks the screen. No manifest is passed, so the server mus
 	cloudeebus.py --debug --opendoor --port=9001
 
 
-The Javascript code connects to cloudeebus without a manifest, gets an introspected proxy for the screen saver root object on the session bus, and locks the screen. The success/error callbacks are setted with the method 'then' from the DOMRequest interface.
+The Javascript code connects to cloudeebus without a manifest, gets an introspected proxy for the screen saver root object on the session bus, and locks the screen. The success/error callbacks are setted with the method 'then' from the DOMFuture interface.
 
 	function connectSuccess() {
 		var bus = cloudeebus.SessionBus();
