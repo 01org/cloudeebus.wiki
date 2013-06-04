@@ -11,6 +11,9 @@ A block diagram of the Cloudeebus components.
 
 ### [Cloudeebus API](wiki/API)
 Developing with Cloudeebus. How to develop a web app, or implement a web API on top of DBus services using Cloudeebus.
+* Cloudeebus versions 0.3.x [API level 3](wiki/Api-level-3) use async callbacks.
+* Cloudeebus versions 0.4.x [API level 4](wiki/Api-level-4) implement [DOMRequest interface](http://www.w3.org/2012/sysapps/runtime/#domrequest-interface).
+* Cloudeebus versions 0.5.x [API level 5](wiki/Api-level-4) implement [DOMFuture interface](http://dom.spec.whatwg.org/#futures).
 
 ### [Managing security](wiki/Security)
 Running the server with credentials and a services whitelist, accessing the Javascript API using a manifest.
