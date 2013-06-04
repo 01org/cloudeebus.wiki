@@ -73,7 +73,7 @@ A `ProxyObject` is a proxy to a remote DBus objects, with its methods and attrib
 `objectPath` : DBus path for this object.  
 `interfaceProxies` : Dictionary of `cloudeebus.ProxyObject` objects indexed by interfaces.  
 
-If the object is introspected, it also has the DBus Properties of the remote object as attributes.
+If the object is [introspected](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-introspectable),  i.e. if a `introspectCB` callback was passed to `bus.getObject`, then it also has the [DBus Properties](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-properties) of the remote object as attributes.
 
 ### Methods
 
@@ -85,7 +85,7 @@ Calls a DBus method on the proxy object. Returns a `cloudeebus.Request` object.
 `args` : Argument list for the method, for instance `[true]`  
 `signature` : Optional [DBus signature](http://dbus.freedesktop.org/doc/dbus-specification.html#type-system) for the method, for instance `"b"`  
 
-If the object is introspected, i.e. if a `introspectCB` callback was passed to `bus.getObject` then the method can be called directly by its name, for instance in the example above, callbacks omitted:  
+If the object is introspected then the method can be called directly by its name, for instance in the example above, callbacks omitted:  
 `obj.SetActive(true)`  
  instead of:  
 `obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true], "b")`
