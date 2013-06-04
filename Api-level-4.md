@@ -140,6 +140,7 @@ Sets the `onsuccess` / `onerror` callbacks of this `cloudeebus.Request` object.
 `errorCB` : callback fired when the proxy method call fails, takes error message string for argument.  
 
 
+***
 # Example
 The following example locks the screen. No manifest is passed, so the server must be executed in `--opendoor` mode, for instance:  
 
