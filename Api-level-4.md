@@ -85,7 +85,7 @@ Calls a DBus method on the proxy object. Returns a `cloudeebus.Request` object.
 `args` : Argument list for the method, for instance `[true]`  
 `signature` : Optional [DBus signature](http://dbus.freedesktop.org/doc/dbus-specification.html#type-system) for the method, for instance `"b"`  
 
-If the object is introspected then the method can be called directly by its name, for instance in the example above, callbacks omitted:  
+If the object is introspected then the method can be called directly by its name, for instance in the example above:  
 `obj.SetActive(true)`  
  instead of:  
 `obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true], "b")`
