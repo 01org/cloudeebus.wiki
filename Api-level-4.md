@@ -56,7 +56,7 @@ Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be regi
 
 `busName` : DBus service, for instance `org.gnome.ScreenSaver`  
 `objectPath` : Object for which to get the proxy, for instance `/`  
-`introspectCB` : Optional callback. If passed, the object is populated with its methods and attributes and passed to the callback as argument.  
+`introspectCB` : Optional callback. If passed, the object is introspected, i.e. populated with its methods and attributes and passed to the callback as argument.  
 `errorCB` : Optional callback fired on introspection error, takes error message string for argument. 
 
 
