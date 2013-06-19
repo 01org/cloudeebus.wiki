@@ -60,10 +60,10 @@ Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be regi
 `errorCB` : Optional callback fired on introspection error, takes error message string for argument. 
 
 #### `cloudeebus.BusConnection.addService(serviceName)`
-Attempt to create your own Named Services across DBus. Return a [ DOMFuture ](http://dom.spec.whatwg.org/#futures) and could be used to set optional success and error callbacks using the method [then](https://github.com/fpaut/cloudeebus/wiki/_preview#cloudeebusbusconnectionaddserviceservicenamethensuccesscb-errorcb)(successCB, errorCB).  
+Attempt to create your own Named Services across DBus. Return a [ DOMPromise ](http://dom.spec.whatwg.org/#promises) and could be used to set optional success and error callbacks using the method [then](https://github.com/fpaut/cloudeebus/wiki/_preview#cloudeebusbusconnectionaddserviceservicenamethensuccesscb-errorcb)(successCB, errorCB).  
 `serviceName` : your own Named DBus Service requested.
 
-#### `cloudeebus.BusConnection.addService(serviceName).`[then](http://dom.spec.whatwg.org/#dom-future-then)`(successCB, errorCB)`  
+#### `cloudeebus.BusConnection.addService(serviceName).`[then](http://dom.spec.whatwg.org/#dom-promise-then)`(successCB, errorCB)`  
 Set Success/Error callbacks on method 'addService'.  
 `successCB` : callback fired when service creation succeeds, takes the [cloudeebus.service](https://github.com/fpaut/cloudeebus/wiki/Api-Agent#cloudeebusservice) object created for argument on which agents could be added. This same reference can be accessed with member 'service' of cloudeebus.BusConnection (<=> cloudeebus.BusConnection.service).  
 `errorCB` : callback fired when service creation fails, takes error message string for argument.  
