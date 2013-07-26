@@ -51,71 +51,13 @@ A `BusConnection` object holds a connection to the Session bus or the System bus
 
 ### Methods
 
-#### `getObject(busName, objectPath, introspectCB, errorCB)`
-Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be registered for DBus signals. 
-
-`busName` : DBus service, for instance `org.gnome.ScreenSaver`  
-`objectPath` : Object for which to get the proxy, for instance `/`  
-`introspectCB` : Optional callback. If passed, the object is introspected, i.e. populated with its methods and attributes and passed to the callback as argument.  
-`errorCB` : Optional callback fired on introspection error, takes error message string for argument. 
 
 #### `cloudeebus.BusConnection.addService(serviceName)`
 Attempt to create your own Named Services across DBus. Return a [ DOMPromise ](http://dom.spec.whatwg.org/#promises) and could be used to set optional success and error callbacks using the method [then](http://dom.spec.whatwg.org/#dom-promise-then) method.  
+
 `serviceName` : your own Named DBus Service requested.  
 `successCB` : callback fired when service creation succeeds, takes the [cloudeebus.service](https://github.com/01org/cloudeebus/wiki/Api-Agent#cloudeebusservice) object created for argument on which agents could be added. At this step, the whole necessary methods to manage the service (remove service/add remove agents...) are provided by [cloudeebus.service](https://github.com/01org/cloudeebus/wiki/Api-Agent#cloudeebusservice).  
 `errorCB` : callback fired when service creation fails, takes error message string for argument.  
-
-***
-## `cloudeebus.ProxyObject` Interface
-
-A `ProxyObject` is a proxy to a remote DBus objects, with its methods and attributes, for instance:
-
-	var obj = bus.getObject("org.gnome.ScreenSaver", "/");
-
-
-### Attributes
-`busName` : DBus service for this object.  
-`objectPath` : DBus path for this object.  
-`interfaceProxies` : Dictionary of `cloudeebus.ProxyObject` objects indexed by interfaces.  
-
-If the object is [introspected](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-introspectable),  i.e. if a `introspectCB` callback was passed to `bus.getObject`, then it also has the [DBus Properties](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-properties) of the remote object as attributes.
-
-### Methods
-
-#### `callMethod(ifName, method, args, successCB, errorCB)`  
-Calls a DBus method on the proxy object. Returns nothing.  
-
-`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
-`method` : Name of the method to call, for instance `SetActive`  
-`args` : Argument list for the method, for instance `[true]`  
-`successCB` : Optional callback fired when method is completed successfully, takes the dbus method results for arguments.  
-`errorCB` : Optional callback fired on error, takes error message string for argument.  
-
-If the object is introspected then the method can be called directly by its name, for instance in the example above, callbacks omitted:  
-`obj.SetActive(true)`  
- instead of:  
-`obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true])`
-
-#### `getInterface(ifName)`
-Use on introspected objects. Returns a version of this `cloudeebus.ProxyObject` with only attributes and methods of interface which name is passed as parameter. This is useful if the object implements interfaces with conflicting method or attribute names.
-
-`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
-Interface objects are stored in the `interfaceProxies` dictionary. Iterate on the dictionary to get interfaces name.
-
-#### `connectToSignal(ifName, signal, handlerCB, errorCB)`
-Connects the proxy object to a DBus signal. Returns nothing.  
-
-`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
-`signal` : Name of the signal to register for, for instance `ActiveChanged`  
-`handlerCB` : Signal handler callback, fired when the signal is emitted. Takes the dbus signal data for arguments.  
-`errorCB` : Optional callback fired on error, takes error message string for argument.  
-
-#### `disconnectSignal(ifName, signal)`
-Disconnects the proxy object from a DBus signal. Returns nothing.  
-
-`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
-`signal` : Name of the signal to register for, for instance `ActiveChanged`  
-
 
 ***
 ## `cloudeebus.Service` Interface
