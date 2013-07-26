@@ -152,7 +152,7 @@ The 'class' object holding a cloudeebus agent.
 ### Attributes
 
 ### Methods
-#### `cloudeebus.Agent(objPath, jsHdl, xml)'
+#### `cloudeebus.Agent(objPath, jsHdl, xml)`  
 Initialize a cloudeebus.Agent object.  
 `objectPath` : the path on service where this agent could be accessible.  
 `xmlTemplate` : XML format of the interfaces/methods and signals describing this agent.  
