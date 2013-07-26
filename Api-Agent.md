@@ -105,7 +105,7 @@ Initialize a cloudeebus.Agent object.
 # Example
 The following example create a sample DBus service and the Javascript object linked with. 
 
-No manifest is passed, so the server must be executed in `--opendoor` mode, for instance:  
+a 'credentials' file and a list of allowed service to be create is passed, so the server must be executed with -c for credientials and -s for list of service to be create :  
 
 	cloudeebus.py -c ./CREDENTIALS -s ./SAMPLELIST -p 9003
 
