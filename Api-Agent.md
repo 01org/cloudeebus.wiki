@@ -131,7 +131,7 @@ Attempt to remove the service across DBus. Return a [ DOMPromise ](http://dom.sp
 `errorCB` : callback fired when service creation fails, takes error message string for argument.  
 
 
-#### `cloudeebus.Service.addAgent([agent](https://github.com/01org/cloudeebus/wiki/Api-Agent#cloudeebusagent)).`[then](http://dom.spec.whatwg.org/#dom-promise-then)`(successCB, errorCB)`
+#### `cloudeebus.Service.addAgent([agent](https://github.com/01org/cloudeebus/wiki/Api-Agent#cloudeebusagent-interface)).`[then](http://dom.spec.whatwg.org/#dom-promise-then)`(successCB, errorCB)`
 Attempt to create an agent, attach it to the cloudeebus.Service object. Return a [DOMPromise ](http://dom.spec.whatwg.org/#promises) and could be used to set optional success and error callbacks using the [then](http://dom.spec.whatwg.org/#dom-promise-then) method.  
 `agent` : the agent to add on the service.  
 `xmlTemplate` : XML format of the interfaces/methods and signals describing this agent.  
