@@ -154,6 +154,10 @@ The 'class' object holding a cloudeebus agent.
 ### Attributes
 
 ### Methods
+`objectPath` : the path on service where this agent could be accessible.
+`xmlTemplate` : XML format of the interfaces/methods and signals describing this agent.
+`objectJS` : Javascript format (object) of the interfaces/methods describing this agent. Methods to emit signals are automatically 
+
 
 ***
 # Example
