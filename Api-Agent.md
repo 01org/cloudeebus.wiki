@@ -165,10 +165,75 @@ The following example create a sample DBus service and the Javascript object lin
 
 No manifest is passed, so the server must be executed in `--opendoor` mode, for instance:  
 
-	cloudeebus.py --debug --opendoor --port=9001
+	cloudeebus.py -c ./CREDENTIALS -s ./SAMPLELIST -p 9003
+
+the file CREDENTIALS must have the following format:  
+{
+	"cloudeebus": "secret"
+}
+
+the file SAMPLELIST represent the list of allowed service that will be created and must have the following format:  
+[
+		"org.cloudeebus.Sample"
+]
 
 
-The Javascript code connects to cloudeebus without a manifest, create a DBus service and add two same agent (one interface/one method/one signal) with two Javascript objects linked (and show two kind of implementation of Javascript objects).
+The Javascript code connects to cloudeebus without a manifest, create a DBus service and add one agent (one interface/three methods/one signal) with one Javascript object linked.  
+
+	var manifest = {
+		name: "cloudeebus",
+		key: "secret",
+		services: [
+			"org.cloudeebus.Sample"
+		]
+	};
+
+
+	var sampleXml= '<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"\n"http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">\n<node><interface name="org.cloudeebus.Sample"><method name="Add"><arg type="i" name="arg1"/><arg type="i" name="arg2"/><arg type="i" name="result" direction="out"/></method><method name="Div"><arg type="d" name="arg1"/><arg type="d" name="arg2"/><arg type="d" name="result" direction="out"/></method><method name="Variant"><arg type="a{sv}" name="arg1"/><arg type="a{sv}" name="result" direction="out"/></method><signal name="ResultChanged"><arg type="v" name="result"/></signal></interface></node>';
+
+	cloudeebus.log = function(msg) {
+	  document.getElementById("log").innerHTML += msg + "\n";
+	}
+
+	function logCB(result) {
+	  cloudeebus.log(JSON.stringify(result));
+	}
+
+	function errorCB(error) {
+	  cloudeebus.log(cloudeebus.getError(error));
+	}
+
+	sampleObjectHandler = {
+	  Add: function(a,b) {
+	    cloudeebus.log("Add " + a + " + " + b);
+	    this.ResultChanged(a+b);
+	    return a+b;
+	  }, 
+	  Variant: function(a) {
+	    cloudeebus.log("Get and return :" + JSON.stringify(a));
+	    return a;
+	  }, 
+	  Div: function(a,b) {
+	    cloudeebus.log("Div " + a + " / " + b);
+		this.ResultChanged(a/b);
+	    return a/b;
+	  }
+	};
+
+	function addAgent(service) {
+	  window.gService = service;
+	  var agent = new cloudeebus.Agent("/org/cloudeebus/Sample", sampleObjectHandler, sampleXml);
+	  cloudeebus.log("Adding agent " + agent.objectPath + " on " + service.name + ", mapped on Javascript object: 'sampleObjectHandler");
+	  service.addAgent(agent).then(logCB, errorCB);
+	  window.gAgent = agent;
+	}
+
+	function connectSuccess() {
+	  cloudeebus.SessionBus().addService("org.cloudeebus.Sample").then(addAgent, errorCB);
+	}
+
+	if (!window.gService)
+	  cloudeebus.connect("ws://localhost:9003", manifest, connectSuccess, errorCB);
 
 	var xmlTemplate = "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"\n"http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">\n
 	<node>
