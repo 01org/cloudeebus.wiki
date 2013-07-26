@@ -168,14 +168,15 @@ No manifest is passed, so the server must be executed in `--opendoor` mode, for 
 	cloudeebus.py -c ./CREDENTIALS -s ./SAMPLELIST -p 9003
 
 the file CREDENTIALS must have the following format:  
-{
-	"cloudeebus": "secret"
-}
+{  
+	"cloudeebus": "secret"  
+}  
+
 
 the file SAMPLELIST represent the list of allowed service that will be created and must have the following format:  
-[
-		"org.cloudeebus.Sample"
-]
+[  
+		"org.cloudeebus.Sample"  
+]  
 
 
 The Javascript code connects to cloudeebus without a manifest, create a DBus service and add one agent (one interface/three methods/one signal) with one Javascript object linked.  
