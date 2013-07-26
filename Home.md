@@ -41,6 +41,18 @@ No live demo for this one, this is an extension not a web page. Install the exte
 
 	cloudeebus.py -d -c ./server/CREDENTIALS -w ./server/WHITELIST
 
+### [cloudeebus as DBus service](http://01org.github.com/cloudeebus/server.html?host=127.0.0.1&port=9000).
+This one used cloudeebus to expose a DBus interface and can be tested with the [test client](https://github.com/fpaut/cloudeebus/wiki#cloudeebus-as-test-client).
+Commands for running the [cloudeebus](https://github.com/01org/cloudeebus) server from the cloudeebus main folder, traces enabled:
+
+	cloudeebus.py -d -c ./doc/agent/CREDENTIALS -s ./doc/agent/SAMPLELIST -p 9003
+
+and it's client
+### [cloudeebus as test client](http://01org.github.com/cloudeebus/client.html?host=127.0.0.1&port=9000).
+Commands for running the [cloudeebus](https://github.com/01org/cloudeebus) server from the cloudeebus main folder, traces enabled:
+
+	cloudeebus.py -d -c ./doc/agent/CREDENTIALS -w ./doc/agent/SAMPLELIST -p 9002
+
 ## Packaged distributions
 
 ### Python installer on [PyPI](https://pypi.python.org/pypi/cloudeebus)
