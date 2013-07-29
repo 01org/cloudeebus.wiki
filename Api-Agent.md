@@ -56,7 +56,7 @@ A `BusConnection` object holds a connection to the Session bus or the System bus
 Attempt to create your own Named Services across DBus. Return a [ DOMPromise ](http://dom.spec.whatwg.org/#promises) and could be used to set optional success and error callbacks using the method [then](http://dom.spec.whatwg.org/#dom-promise-then).  
 
 `serviceName` : your own Named DBus Service requested.  
-`successCB` : callback fired when service creation succeeds, takes the [cloudeebus.service](https://github.com/01org/cloudeebus/wiki/Api-Agent#cloudeebusservice-interface) object created for argument on which agents could be added. At this step, the whole necessary methods to manage the service (remove service/add remove agents...) are provided by [cloudeebus.service](https://github.com/01org/cloudeebus/wiki/Api-Agent#cloudeebusservice).  
+`successCB` : callback fired when service creation succeeds, takes the [cloudeebus.service](https://github.com/01org/cloudeebus/wiki/Api-Agent#cloudeebusservice-interface) object created for argument on which agents could be added. At this step, the whole necessary methods to manage the service (remove service/add remove agents...) are provided by [cloudeebus.service](https://github.com/01org/cloudeebus/wiki/_preview#cloudeebusservice-interface).  
 `errorCB` : callback fired when service creation fails, takes error message string for argument.  
 
 ***
