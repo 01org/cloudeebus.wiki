@@ -122,8 +122,6 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 ## `cloudeebus.Service` Interface
 The object holding the DBus service.
 
-### Attributes
-
 ### Methods
 
 #### `remove()`
@@ -138,14 +136,12 @@ Creates an agent attached to the current `cloudeebus.Service` object. Returns a 
 #### `removeAgent(agent)`
 Removes an agent from the current `cloudeebus.Service` object. Returns a `cloudeebus.Promise` object.
 
-`agent` : the [agent](https://github.com/01org/cloudeebus/wiki/Api-level-6#cloudeebusagent-interface) to remove of the service.  
+`agent` : the [agent](https://github.com/01org/cloudeebus/wiki/Api-level-6#cloudeebusagent-interface) to remove from the service.  
 
 
 ***
 ## `cloudeebus.agent` Interface
 The object holding a cloudeebus agent.
-
-### Attributes
 
 ### Constructor
 
