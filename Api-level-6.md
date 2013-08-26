@@ -51,11 +51,71 @@ A `BusConnection` object holds a connection to the Session bus or the System bus
 
 ### Methods
 
+#### `getObject(busName, objectPath, introspectCB, errorCB)`
+Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be registered for DBus signals. 
+
+`busName` : DBus service, for instance `org.gnome.ScreenSaver`  
+`objectPath` : Object for which to get the proxy, for instance `/`  
+`introspectCB` : Optional callback. If passed, the object is introspected, i.e. populated with its methods and attributes and passed to the callback as argument.  
+`errorCB` : Optional callback fired on introspection error, takes error message string for argument. 
+
+
 
 #### `addService(serviceName)`
 Creates a DBus Named Service. Returns a `cloudeebus.Promise` object.
 
 `serviceName` :requested DBus Named Service.  
+
+
+***
+## `cloudeebus.ProxyObject` Interface
+
+A `ProxyObject` is a proxy to a remote DBus objects, with its methods and attributes, for instance:
+
+	var obj = bus.getObject("org.gnome.ScreenSaver", "/");
+
+
+### Attributes
+`busName` : DBus service for this object.  
+`objectPath` : DBus path for this object.  
+`interfaceProxies` : Dictionary of `cloudeebus.ProxyObject` objects indexed by interfaces.  
+
+If the object is [introspected](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-introspectable),  i.e. if a `introspectCB` callback was passed to `bus.getObject`, then it also has the [DBus Properties](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-properties) of the remote object as attributes.
+
+### Methods
+
+#### `callMethod(ifName, method, args, signature)`  
+Calls a DBus method on the proxy object. Returns a `cloudeebus.Promise` object. The Promise's `fulfillCallback` arguments are the method results.
+
+`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
+`method` : Name of the method to call, for instance `SetActive`  
+`args` : Argument list for the method, for instance `[true]`  
+`signature` : Optional [DBus signature](http://dbus.freedesktop.org/doc/dbus-specification.html#type-system) for the method, for instance `"b"`  
+
+If the object is introspected then the method can be called directly by its name, for instance in the example above:  
+`obj.SetActive(true)`  
+ instead of:  
+`obj.callMethod("org.gnome.ScreenSaver", "SetActive", [true], "b")`
+
+#### `getInterface(ifName)`
+Use on introspected objects. Returns a version of this `cloudeebus.ProxyObject` with only attributes and methods of interface which name is passed as parameter. This is useful if the object implements interfaces with conflicting method or attribute names.
+
+`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
+Interface objects are stored in the `interfaceProxies` dictionary. Iterate on the dictionary to get interfaces name.
+
+#### `connectToSignal(ifName, signal, handlerCB, errorCB)`
+Connects the proxy object to a DBus signal. Returns nothing.  
+
+`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
+`signal` : Name of the signal to register for, for instance `ActiveChanged`  
+`handlerCB` : Signal handler callback, fired when the signal is emitted. Takes the dbus signal data for arguments.  
+`errorCB` : Optional callback fired on error, takes error message string for argument.  
+
+#### `disconnectSignal(ifName, signal)`
+Disconnects the proxy object from a DBus signal. Returns nothing.  
+
+`ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
+`signal` : Name of the signal to register for, for instance `ActiveChanged`  
 
 
 ***
@@ -77,12 +137,13 @@ Creates an agent attached to the current `cloudeebus.Service` object. Returns a 
 
 #### `removeAgent(agent)`
 Removes an agent from the current `cloudeebus.Service` object. Returns a `cloudeebus.Promise` object.
+
 `agent` : the [agent](https://github.com/01org/cloudeebus/wiki/Api-level-6#cloudeebusagent-interface) to remove of the service.  
 
 
 ***
 ## `cloudeebus.agent` Interface
-The 'class' object holding a cloudeebus agent.
+The object holding a cloudeebus agent.
 
 ### Attributes
 
@@ -90,13 +151,147 @@ The 'class' object holding a cloudeebus agent.
 
 #### `cloudeebus.Agent(objPath, jsHandler, xml)`  
 The `cloudeebus.Agent` constructor.  
+
 `objPath` : the agent's path on its DBus [service](https://github.com/01org/cloudeebus/wiki/Api-level-6#cloudeebusservice-interface).  
 `jsHandler` : Javascript object implementing the interfaces/methods for this agent. Methods to emit signals are automatically added to the `jsHandler` object by the [cloudeebus.Service.addAgent](https://github.com/01org/cloudeebus/wiki/Api-level-6#addagent) function, named as the corresponding signal.    
 `xml` : description of the interfaces/methods and signals this agent implements, in DBus introspection XML format.  
 
 
 ***
-# Example
+## `cloudeebus.Promise` Interface
+This is an implementation of the [DOMPromise interface](http://dom.spec.whatwg.org/#promises) returned by [cloudeebus.ProxyObject.callMethod](Api-level-6#callmethodifname-method-args-signature). The `then` method can be used to set callbacks right on an asynchronous call result, for instance:
+
+	obj.SetActive(true).then(successCB, errorCB);
+
+is equivalent to:
+
+	var promise = obj.SetActive(true);
+	promise.then(successCB, errorCB);
+
+
+### Attributes
+`state` : "pending", "fulfilled" or "rejected"  
+`result` : method result if fulfilled, error message if rejected  
+
+
+### Constructor
+
+#### `cloudeebus.Promise(function(resolver){})`
+The `cloudeebus.Promise` constructor takes a callback as parameter, the argument of which is a [cloudeebus.PromiseResolver](Api-level-6#cloudeebuspromiseresolver-interface).
+
+
+### Methods
+
+#### `then(fulfillCallback, rejectCallback)`
+Appends callbacks to the current `cloudeebus.Promise` object. Returns a new `cloudeebus.Promise` object in the context of which the callbacks will be executed.  
+
+`fulfillCallback` : optional callback fired when the cloudeebus method succeeds. Arguments depends on method.  
+`rejectCallback` : optional callback fired when the cloudeebus method fails, takes error message string for argument.  
+
+#### `catch(rejectCallback)`  
+Identical to invoking `promise.then(undefined, rejectCallback)`.   
+
+`rejectCallback` : optional callback fired when the cloudeebus method fails, takes error message string for argument.  
+
+#### `done(fulfillCallback, rejectCallback)`  
+Appends callbacks to the current `cloudeebus.Promise` object. Returns nothing.  
+
+`fulfillCallback` : optional callback fired when the cloudeebus method succeeds. Arguments depends on method.  
+`rejectCallback` : optional callback fired when the cloudeebus method fails, takes error message string for argument.  
+
+
+### Static Methods
+
+#### `cloudeebus.Promise.fulfill(value)`
+Returns a new `cloudeebus.Promise` object that is fulfilled with result value. 
+
+`value` : any value.  
+
+#### `cloudeebus.Promise.resolve(value)`
+Returns a new `cloudeebus.Promise` object that is fulfilled or rejected depending upon value. 
+
+`value` : any value.  
+
+#### `cloudeebus.Promise.reject(value)`
+Returns a new `cloudeebus.Promise` object that is rejected with result value. 
+
+`value` : any value.  
+
+#### `cloudeebus.Promise.any(values)`
+Returns a new `cloudeebus.Promise` object that is fulfilled or rejected when any value is either fulfilled or rejected. 
+
+`values` : variable number of arguments containing any value.  
+
+#### `cloudeebus.Promise.every(values)`
+Returns a new `cloudeebus.Promise` object that is fulfilled or rejected when all values are fulfilled or any is rejected. 
+
+`values` : variable number of arguments containing any value.  
+
+#### `cloudeebus.Promise.some(values)`
+Returns a new `cloudeebus.Promise` object that is fulfilled or rejected when any value is fulfilled or all are rejected. 
+
+`values` : variable number of arguments containing any value.  
+
+
+***
+## `cloudeebus.PromiseResolver` Interface
+
+
+
+### Attributes
+`resolved` : flag. Set when one of the `fulfill`, `resolve`, or `reject` methods is completed.
+
+### Methods
+
+#### `fulfill(value)`
+Associated `cloudeebus.Promise` object is fulfilled with result value. 
+
+`value` : any value.  
+
+#### `resolve(value)`
+Associated `cloudeebus.Promise` object is fulfilled or rejected depending upon value. 
+
+`value` : any value.  
+
+#### `reject(value)`
+Associated `cloudeebus.Promise` object is rejected with result value. 
+
+`value` : any value.  
+
+
+***
+# Examples
+
+## Simple method call
+The following example locks the screen. No manifest is passed, so the server must be executed in `--opendoor` mode, for instance:  
+
+	cloudeebus.py --debug --opendoor --port=9001
+
+
+The Javascript code connects to cloudeebus without a manifest, gets an introspected proxy for the screen saver root object on the session bus, and locks the screen. The success/error callbacks are setted with the method 'then' from the DOMPromise interface.
+
+	function connectSuccess() {
+		var bus = cloudeebus.SessionBus();
+		bus.getObject("org.gnome.ScreenSaver", "/", lock);
+	}
+	
+	function lockSuccess() {
+                cloudeebus.log('Device successfully locked');
+	}
+	
+	function lockFail(error) {
+                cloudeebus.log('Lock fails!');
+	}
+	
+	function lock(proxy) {
+		proxy.SetActive(true).then(lockSuccess, lockFail);
+	}
+	
+	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
+
+
+
+## DBus Named Service creation
 The following example creates a sample DBus service and the Javascript object linked with. 
 
 a 'credentials' file and a list of allowed service to be create is passed, so the server must be executed with -c for credientials and -s for list of service to be create :  
@@ -104,15 +299,15 @@ a 'credentials' file and a list of allowed service to be create is passed, so th
 	cloudeebus.py -c ./CREDENTIALS -s ./SAMPLELIST -p 9003
 
 the file CREDENTIALS must have the following format:  
-{  
-	"cloudeebus": "secret"  
-}  
+	{  
+		"cloudeebus": "secret"  
+	}  
 
 
 the file SAMPLELIST represent the list of allowed service that will be created and must have the following format:  
-[  
+	[  
 		"org.cloudeebus.Sample"  
-]  
+	]  
 
 
 The Javascript code connects to cloudeebus without a manifest, create a DBus service and add one agent (one interface/three methods/one signal) with one Javascript object linked.  
