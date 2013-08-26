@@ -78,7 +78,7 @@ If the object is [introspected](http://dbus.freedesktop.org/doc/dbus-specificati
 ### Methods
 
 #### `callMethod(ifName, method, args, signature)`  
-Calls a DBus method on the proxy object. Returns a `cloudeebus.Promise` object.  
+Calls a DBus method on the proxy object. Returns a `cloudeebus.Promise` object. The Promise's `fulfillCallback` arguments are the method results.
 
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `method` : Name of the method to call, for instance `SetActive`  
