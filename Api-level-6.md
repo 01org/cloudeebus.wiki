@@ -294,148 +294,48 @@ The Javascript code connects to cloudeebus without a manifest, gets an introspec
 
 
 ## DBus Named Service creation
-The following example creates a sample DBus service and the Javascript object linked with. 
+In this example, one web page exports a DBus service, and another web page calls into it. Both pages connect to the same server, in `--opendoor` mode:
 
-a 'credentials' file and a list of allowed service to be create is passed, so the server must be executed with -c for credientials and -s for list of service to be create :  
-
-	cloudeebus.py -c ./CREDENTIALS -s ./SAMPLELIST -p 9003
-
-the file CREDENTIALS must have the following format:  
-	{  
-		"cloudeebus": "secret"  
-	}  
+	cloudeebus.py --debug --opendoor --port=9001
 
 
-the file SAMPLELIST represent the list of allowed service that will be created and must have the following format:  
-	[  
-		"org.cloudeebus.Sample"  
-	]  
+### DBus Service
+The following Javascript code exposes a DBus service that does additions.
 
-
-The Javascript code connects to cloudeebus without a manifest, create a DBus service and add one agent (one interface/three methods/one signal) with one Javascript object linked.  
-
-	var manifest = {
-		name: "cloudeebus",
-		key: "secret",
-		services: [
-			"org.cloudeebus.Sample"
-		]
-	};
-
-
-	var sampleXml= '<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"\n"http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">\n<node><interface name="org.cloudeebus.Sample"><method name="Add"><arg type="i" name="arg1"/><arg type="i" name="arg2"/><arg type="i" name="result" direction="out"/></method><method name="Div"><arg type="d" name="arg1"/><arg type="d" name="arg2"/><arg type="d" name="result" direction="out"/></method><method name="Variant"><arg type="a{sv}" name="arg1"/><arg type="a{sv}" name="result" direction="out"/></method><signal name="ResultChanged"><arg type="v" name="result"/></signal></interface></node>';
-
-	cloudeebus.log = function(msg) {
-	  document.getElementById("log").innerHTML += msg + "\n";
-	}
-
-	function logCB(result) {
-	  cloudeebus.log(JSON.stringify(result));
-	}
-
-	function errorCB(error) {
-	  cloudeebus.log(cloudeebus.getError(error));
-	}
+	var sampleXml= '<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"\n"http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">\n<node><interface name="org.cloudeebus.Sample"><method name="Add"><arg type="i" name="arg1"/><arg type="i" name="arg2"/><arg type="i" name="result" direction="out"/></interface></node>';
 
 	sampleObjectHandler = {
-	  Add: function(a,b) {
-	    cloudeebus.log("Add " + a + " + " + b);
-	    this.ResultChanged(a+b);
-	    return a+b;
-	  }, 
-	  Variant: function(a) {
-	    cloudeebus.log("Get and return :" + JSON.stringify(a));
-	    return a;
-	  }, 
-	  Div: function(a,b) {
-	    cloudeebus.log("Div " + a + " / " + b);
-		this.ResultChanged(a/b);
-	    return a/b;
-	  }
+		Add: function(a,b) {
+			cloudeebus.log("Add " + a + " + " + b);
+			this.ResultChanged(a+b);
+			return a+b;
+		}
 	};
 
 	function addAgent(service) {
-	  window.gService = service;
-	  var agent = new cloudeebus.Agent("/org/cloudeebus/Sample", sampleObjectHandler, sampleXml);
-	  cloudeebus.log("Adding agent " + agent.objectPath + " on " + service.name + ", mapped on Javascript object: 'sampleObjectHandler");
-	  service.addAgent(agent).then(logCB, errorCB);
-	  window.gAgent = agent;
+		var agent = new cloudeebus.Agent("/org/cloudeebus/Sample", sampleObjectHandler, sampleXml);
+		service.addAgent(agent);
 	}
 
 	function connectSuccess() {
-	  cloudeebus.SessionBus().addService("org.cloudeebus.Sample").then(addAgent, errorCB);
+		cloudeebus.SessionBus().addService("org.cloudeebus.Sample").then(addAgent);
 	}
 
-	if (!window.gService)
-	  cloudeebus.connect("ws://localhost:9003", manifest, connectSuccess, errorCB);
+	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
 
-	var xmlTemplate = "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"\n"http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">\n
-	<node>
-	  <interface name="org.cloudeebus.Sample">
-	    <method name="Add">
-	      <arg type="i" name="arg1"/>
-	      <arg type="i" name="arg2"/>
-	      <arg type="i" name="result" direction="out"/>
-	    </method>
-	    <signal name="ResultChanged">
-	      <arg type="v" name="result"/>
-	    </signal>
-	  </interface>
-	</node>"
-
-        // In this first Javascript sample object, no interface are named, also the methods are searched
-        // in the 'root' path of the object. Two methods Add on two interfaces can not be distinguished
-        // and can not be created
-
-	JsObjectHandler_sample1 = {
-	  Add: function(a,b) {
-	    var result = a + b;
-
-	    // Emit a signal with method auto-created and 'result' as argument
-	    this.ResultChanged(result);
-	    // Return the 'result' to the dbus method
-	    return result;
-	  }, 
-	};
-
-        // In this second Javascript sample object, interface are named, also the methods are searched
-        // in the correct interface under 'interfaceProxies' member. Also, two methods Add on two
-        // interfaces can be distinguished and can be created
-
-	JsObjectHandler_sample2 = {
-  	  interfaceProxies : {
-    	    "org.cloudeebus.Sample" : {
-      	      Add: function(a,b) {
-        	var result = a + b;
-
-	        // Emit a signal with method auto-created and 'result' as argument
-	        this.ResultChanged(result);
-	        // Return the 'result' to the dbus method
-	        return result;
-	      } 
-	    }
-	  }
-	};
-
-	function errorCB(error_string) {
-	        // Log error
-	        cloudeebus.log(error_string);
-	};
-
-	function addAgents(service) {
-		var agentName = "/org/cloudeebus/Sample"; // = DBUS object name
-		cloudeebus.SessionBus().service.addAgent(agentName, xmlTemplate, JsObjectHandler_sample1, logCB, errorCB);
-  
-		// adding another agent using parameter 'service'
-		agentName = agentName +"2";
-		service.addAgent(agentName, xmlTemplate, JsObjectHandler_sample2, logCB, errorCB);
-
-		// Now, all refer to Dbus methods will be processed in Javascript object handler
-	};
+### Client
 
 	function connectSuccess() {
 		var bus = cloudeebus.SessionBus();
-		bus.addService("org.cloudeebus.Sample").then(addAgents, errorCB);
+		bus.getObject("org.cloudeebus.Sample", "/org/cloudeebus/Sample", callAdd);
+	}
+	
+	function gotAddResult(result) {
+		alert("Got result: " + result);
+	}
+	
+	function callAdd(proxy) {
+		proxy.Add(10,5).then(gotAddResult);
 	}
 	
 	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
