@@ -21,35 +21,40 @@ Running the server with credentials and a services whitelist, accessing the Java
 ## Live demos and applications
 Below the live demos url are the commands for running the cloudeebus server from the following live demos and applications main folder, traces enabled. Change the host and port parameters in the url to run cloudeebus on another server.
 
-### [cloudeebus](http://01org.github.com/cloudeebus/index.html?host=127.0.0.1&port=9000) live demo.
+### [cloudeebus](http://01org.github.com/cloudeebus/index.html) live demo.
+From the cloudeebus root folder:
+
 	cloudeebus.py -d -c ./doc/sample/CREDENTIALS -w ./doc/sample/WHITELIST
 
-### [FOSDEM2013](https://fosdem.org/2013/schedule/event/cloudeebus/) [slides](http://01org.github.com/cloudeebus/FOSDEM2013) on Cloudeebus.
-The slides include a live demo. This one doesn't have creds and whitelist files so it can be run from any folder.
+### [FOSDEM2013](https://fosdem.org/2013/schedule/event/cloudeebus/) live [slides](http://01org.github.com/cloudeebus/FOSDEM2013) on Cloudeebus.
+The slides include a live demo. This one doesn't have creds and whitelist files so it can be run from any folder:
 
 	cloudeebus.py -d -o -p 9001
 
 ### [cloud-neard](http://01org.github.com/cloud-neard/index.html?host=127.0.0.1&port=9000) NFC application. ([wiki](https://github.com/01org/cloud-neard/wiki))
+From the cloud-neard root folder:
+
 	cloudeebus.py -d -c ./js/lib/config/CREDENTIALS -w ./js/lib/config/WHITELIST
 
 ### cloud-dLeyna DLNA [test application](http://01org.github.com/cloud-dleyna/index.html?host=127.0.0.1&port=9000) and [mobile DMC](http://01org.github.com/cloud-dleyna/dmc/index.html?host=127.0.0.1&port=9000). ([wiki](https://github.com/01org/cloud-dleyna/wiki))
+From the cloud-dleyna root folder:
 
 	cloudeebus.py -d -c ./js/lib/config/CREDENTIALS -w ./js/lib/config/WHITELIST
 
 ### [telerender](https://github.com/01org/telerender) DLNA web browser extension.
-No live demo for this one, this is an extension not a web page. Install the extension according to the README then run the server.
+No live demo for this one, this is an extension not a web page. Install the extension according to the README then run the server, from the telerender root folder:
 
 	cloudeebus.py -d -c ./server/CREDENTIALS -w ./server/WHITELIST
 
-### [cloudeebus as DBus service](http://01org.github.com/cloudeebus/server.html?host=127.0.0.1&port=9000).
-This one used cloudeebus to expose a DBus interface and can be tested with the [test client](https://github.com/fpaut/cloudeebus/wiki#cloudeebus-as-test-client).
-Commands for running the [cloudeebus](https://github.com/01org/cloudeebus) server from the cloudeebus main folder, traces enabled:
+### cloudeebus as DBus service
+The following example runs 2 cloudeebus instances, one exposes a DBus service, the other calls it. This also works with one single instance of the server.
+#### sample [server](http://01org.github.com/cloudeebus/server.html).
+Uses cloudeebus to expose a DBus interface, and can be tested with the corresponding client. From the cloudeebus root folder:
 
 	cloudeebus.py -d -c ./doc/agent/CREDENTIALS -s ./doc/agent/SAMPLELIST -p 9003
 
-and it's client
-### [cloudeebus as test client](http://01org.github.com/cloudeebus/client.html?host=127.0.0.1&port=9000).
-Commands for running the [cloudeebus](https://github.com/01org/cloudeebus) server from the cloudeebus main folder, traces enabled:
+#### corresponding [client](http://01org.github.com/cloudeebus/client.html).
+Calls sample server. From the cloudeebus root folder:
 
 	cloudeebus.py -d -c ./doc/agent/CREDENTIALS -w ./doc/agent/SAMPLELIST -p 9002
 
