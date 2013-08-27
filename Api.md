@@ -3,7 +3,11 @@
 
 Following is a brief description of the cloudeebus Javascript objects and their methods. This API is designed to be somewhat similar to the higher level [dbus-python APIs](http://dbus.freedesktop.org/doc/dbus-python/api/). All asynchronous methods return a [DOMPromise object](http://dom.spec.whatwg.org/#promises).
 
-
+* [`cloudeebus`](Api#cloudeebus-object) Object
+* [`cloudeebus.BusConnection`](Api#cloudeebusbusconnection-interface) Interface
+* [`cloudeebus.ProxyObject`](Api#cloudeebusproxyobject-interface) Interface
+* [`cloudeebus.Promise`](Api#cloudeebuspromise-interface) Interface
+* [`cloudeebus.PromiseResolver`](Api#cloudeebuspromiseresolver-interface) Interface
 
 ***
 ## `cloudeebus` Object
