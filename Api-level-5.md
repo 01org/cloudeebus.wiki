@@ -232,11 +232,11 @@ The Javascript code connects to cloudeebus without a manifest, gets an introspec
 	}
 	
 	function lockSuccess() {
-                cloudeebus.log('Device successfully locked');
+		cloudeebus.log('Device successfully locked');
 	}
 	
 	function lockFail(error) {
-                cloudeebus.log('Lock fails!');
+		cloudeebus.log('Lock fails!');
 	}
 	
 	function lock(proxy) {
