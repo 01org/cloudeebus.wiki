@@ -294,7 +294,7 @@ The Javascript code connects to cloudeebus without a manifest, gets an introspec
 
 
 ## DBus Named Service creation
-In this example, one web page exports a DBus service, and another web page calls into it. Both pages connect to the same server, in `--opendoor` mode:
+In this example, one web page exports a DBus service, and another web page calls into it. Both pages connect to the same server, in `--opendoor` mode, for instance:  
 
 	cloudeebus.py --debug --opendoor --port=9001
 
@@ -306,8 +306,6 @@ The following Javascript code exposes a DBus service that does additions.
 
 	sampleObjectHandler = {
 		Add: function(a,b) {
-			cloudeebus.log("Add " + a + " + " + b);
-			this.ResultChanged(a+b);
 			return a+b;
 		}
 	};
