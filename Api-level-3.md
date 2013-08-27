@@ -3,7 +3,9 @@
 
 Following is a brief description of the cloudeebus Javascript objects and their methods. This API is designed to be somewhat similar to the higher level [dbus-python APIs](http://dbus.freedesktop.org/doc/dbus-python/api/). All asynchronous methods take optional success and error callbacks.
 
-
+* [`cloudeebus`](Api-level-3#cloudeebus-object) Object
+* [`cloudeebus.BusConnection`](Api-level-3#cloudeebusbusconnection-interface) Interface
+* [`cloudeebus.ProxyObject`](Api-level-3#cloudeebusproxyobject-interface) Interface
 
 ***
 ## `cloudeebus` Object
