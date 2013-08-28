@@ -161,12 +161,8 @@ The Javascript code connects to cloudeebus without a manifest, gets an introspec
 		alert('Device successfully locked');
 	}
 	
-	function lockFail(error) {
-		alert('Lock failed!');
-	}
-	
 	function lock(proxy) {
-		proxy.SetActive(true).then(lockSuccess, lockFail);
+		proxy.SetActive(true).then(lockSuccess, alert);
 	}
 	
 	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
