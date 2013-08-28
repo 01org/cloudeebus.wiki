@@ -1,4 +1,4 @@
-## Network access restrictions
+## IP filtering
 
 The Cloudeebus server may accept connections from a restricted list of ip addresses and subnetwork masks. The following netmask line restricts access to the local host, the 192.168.2.0 and 10.12.16.0 networks.
 
