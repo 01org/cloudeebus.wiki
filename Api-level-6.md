@@ -289,7 +289,7 @@ The Javascript code connects to cloudeebus without a manifest, gets an introspec
 		proxy.SetActive(true).then(lockSuccess, lockFail);
 	}
 	
-	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
+	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
 
 
 
@@ -319,7 +319,7 @@ The following Javascript code exposes a DBus service that does additions.
 		cloudeebus.SessionBus().addService("org.cloudeebus.Sample").then(addAgent);
 	}
 
-	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
+	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
 
 ### Client
 
@@ -337,7 +337,6 @@ The following Javascript code exposes a DBus service that does additions.
 	}
 	
 	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
-
 
 
 
