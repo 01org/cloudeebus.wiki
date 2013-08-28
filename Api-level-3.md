@@ -129,8 +129,16 @@ The Javascript code connects to cloudeebus without a manifest, gets an introspec
 		bus.getObject("org.gnome.ScreenSaver", "/", lock);
 	}
 	
+	function lockSuccess() {
+		alert('Device successfully locked');
+	}
+	
+	function lockFail(error) {
+		alert('Lock failed!');
+	}
+	
 	function lock(proxy) {
-		proxy.SetActive(true);
+		proxy.SetActive(true, lockSuccess, lockFail);
 	}
 	
 	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
