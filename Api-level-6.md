@@ -152,8 +152,8 @@ The object holding a cloudeebus agent.
 
 ### Attributes
 `objectPath` : DBus path for this object.  
-`handler` : Javascript object implementing the interfaces, methods and signal emitters for this agent.
-`xml` : interfaces definition in DBus introspection XML format. 
+`handler` : Javascript object implementing the interfaces, methods and signal emitters for this agent.  
+`xml` : interfaces definition in DBus introspection XML format.  
 
 ### Constructor
 
