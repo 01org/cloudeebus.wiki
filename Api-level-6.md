@@ -85,6 +85,7 @@ A `ProxyObject` is a proxy to a remote DBus objects, with its methods and attrib
 `busName` : DBus service for this object.  
 `objectPath` : DBus path for this object.  
 `interfaceProxies` : Dictionary of `cloudeebus.ProxyObject` objects indexed by interfaces.  
+`childNodeNames` : Array of strings containing this object's children dbus pathes.
 
 If the object is [introspected](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-introspectable),  i.e. if a `introspectCB` callback was passed to `bus.getObject`, then it also has the [DBus Properties](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-properties) of the remote object as attributes.
 
@@ -333,6 +334,5 @@ The following Javascript code exposes a DBus service that does additions.
 	}
 	
 	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
-
 
 
