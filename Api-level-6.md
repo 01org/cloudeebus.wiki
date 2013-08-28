@@ -336,7 +336,7 @@ The following Javascript code exposes a DBus service that does additions.
 		proxy.Add(10,5).then(gotAddResult);
 	}
 	
-	cloudeebus.connect("ws://localhost:9001", null, connectSuccess);
+	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
 
 
 
