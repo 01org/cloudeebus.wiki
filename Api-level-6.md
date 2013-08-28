@@ -161,7 +161,7 @@ The object holding a cloudeebus agent.
 The `cloudeebus.Agent` constructor.  
 
 `objectPath` : the agent's path on its DBus [service](Api-level-6#cloudeebusservice-interface).  
-`handler` : Javascript object implementing the interfaces/methods for this agent. If the handler object implements several interfaces with conflicting method names, it must also have an [`interfaceProxies` dictionary](Api-level-6#attributes-1). Methods to emit signals are automatically added to this handler object by the [cloudeebus.Service.addAgent](Api-level-6#addagentagent) function, named as the corresponding signal. 
+`handler` : Javascript object implementing the interfaces/methods for this agent. If the handler object implements several interfaces with conflicting method names, it must also have an [`interfaceProxies` dictionary](Api-level-6#attributes-1). Methods to emit signals are automatically added to this handler object by the [cloudeebus.Service.addAgent](Api-level-6#addagentagent) function, named as the corresponding signal.  
 `xml` : description of the interfaces/methods and signals this agent implements, in DBus introspection XML format.  
 
 
