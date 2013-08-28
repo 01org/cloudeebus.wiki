@@ -162,7 +162,7 @@ The Javascript code connects to cloudeebus without a manifest, gets an introspec
 	}
 	
 	function lock(proxy) {
-		proxy.SetActive(true).then(lockSuccess, alert);
+		proxy.SetActive(true).then(lockSuccess, cloudeebus.log);
 	}
 	
 	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
