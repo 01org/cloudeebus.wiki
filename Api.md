@@ -6,6 +6,8 @@ Following is a brief description of the cloudeebus Javascript objects and their 
 * [`cloudeebus`](Api#cloudeebus-object) Object
 * [`cloudeebus.BusConnection`](Api#cloudeebusbusconnection-interface) Interface
 * [`cloudeebus.ProxyObject`](Api#cloudeebusproxyobject-interface) Interface
+* [`cloudeebus.Service`](Api#cloudeebusservice-interface) Interface
+* [`cloudeebus.Agent`](Api#cloudeebusagent-interface) Interface
 * [`cloudeebus.Promise`](Api#cloudeebuspromise-interface) Interface
 * [`cloudeebus.PromiseResolver`](Api#cloudeebuspromiseresolver-interface) Interface
 
@@ -64,6 +66,13 @@ Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be regi
 `errorCB` : Optional callback fired on introspection error, takes error message string for argument. 
 
 
+
+#### `addService(serviceName)`
+Creates a DBus Named Service. Returns a `cloudeebus.Promise` object.
+
+`serviceName` : requested DBus Named Service.  
+
+
 ***
 ## `cloudeebus.ProxyObject` Interface
 
@@ -76,6 +85,7 @@ A `ProxyObject` is a proxy to a remote DBus objects, with its methods and attrib
 `busName` : DBus service for this object.  
 `objectPath` : DBus path for this object.  
 `interfaceProxies` : Dictionary of `cloudeebus.ProxyObject` objects indexed by interfaces.  
+`childNodeNames` : Array of strings containing this object's children dbus pathes.
 
 If the object is [introspected](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-introspectable),  i.e. if a `introspectCB` callback was passed to `bus.getObject`, then it also has the [DBus Properties](http://dbus.freedesktop.org/doc/dbus-specification.html#standard-interfaces-properties) of the remote object as attributes.
 
@@ -113,6 +123,46 @@ Disconnects the proxy object from a DBus signal. Returns nothing.
 
 `ifName` : Interface name, for instance `org.gnome.ScreenSaver`  
 `signal` : Name of the signal to register for, for instance `ActiveChanged`  
+
+
+***
+## `cloudeebus.Service` Interface
+The object holding the DBus service.
+
+### Methods
+
+#### `remove()`
+Unregisters the DBus Named Service corresponding to the current `cloudeebus.Service` object. Returns a `cloudeebus.Promise` object.
+
+#### `addAgent(agent)`
+Creates an agent attached to the current `cloudeebus.Service` object. Returns a `cloudeebus.Promise` object.
+
+`agent` : the [agent](Api#cloudeebusagent-interface) to add on the service.  
+
+
+#### `removeAgent(agent)`
+Removes an agent from the current `cloudeebus.Service` object. Returns a `cloudeebus.Promise` object.
+
+`agent` : the [agent](Api#cloudeebusagent-interface) to remove from the service.  
+
+
+***
+## `cloudeebus.Agent` Interface
+The object holding a cloudeebus agent.
+
+### Attributes
+`objectPath` : DBus path for this object.  
+`handler` : Javascript object implementing the interfaces, methods and signal emitters for this agent.  
+`xml` : interfaces definition in DBus introspection XML format.  
+
+### Constructor
+
+#### `cloudeebus.Agent(objectPath, handler, xml)`  
+The `cloudeebus.Agent` constructor.  
+
+`objectPath` : the agent's path on its DBus [service](Api#cloudeebusservice-interface).  
+`handler` : Javascript object implementing the interfaces/methods for this agent. If the handler object implements several interfaces with conflicting method names, it must also have an [`interfaceProxies` dictionary](Api#attributes-1). Methods to emit signals are automatically added to this handler object by the [cloudeebus.Service.addAgent](Api#addagentagent) function, named as the corresponding signal.  
+`xml` : description of the interfaces/methods and signals this agent implements, in DBus introspection XML format.  
 
 
 ***
@@ -218,7 +268,9 @@ Associated `cloudeebus.Promise` object is rejected with result value.
 
 
 ***
-# Example
+# Examples
+
+## Simple method call
 The following example locks the screen. No manifest is passed, so the server must be executed in `--opendoor` mode, for instance:  
 
 	cloudeebus.py --debug --opendoor --port=9001
@@ -242,4 +294,49 @@ The Javascript code connects to cloudeebus without a manifest, gets an introspec
 	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
 
 
+
+## DBus Named Service creation
+In this example, one web page exports a DBus service, and another web page calls into it. Both pages connect to the same server, in `--opendoor` mode, for instance:  
+
+	cloudeebus.py --debug --opendoor --port=9001
+
+
+### DBus Service
+The following Javascript code exposes a DBus service that does additions.
+
+	var sampleXml= '<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"\n"http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">\n<node><interface name="org.cloudeebus.Sample"><method name="Add"><arg type="i" name="arg1"/><arg type="i" name="arg2"/><arg type="i" name="result" direction="out"/></method></interface></node>';
+
+	sampleObjectHandler = {
+		Add: function(a,b) {
+			return a+b;
+		}
+	};
+
+	function addAgent(service) {
+		var agent = new cloudeebus.Agent("/org/cloudeebus/Sample", sampleObjectHandler, sampleXml);
+		service.addAgent(agent);
+	}
+
+	function connectSuccess() {
+		cloudeebus.SessionBus().addService("org.cloudeebus.Sample").then(addAgent, cloudeebus.log);
+	}
+
+	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
+
+### Client
+
+	function connectSuccess() {
+		var bus = cloudeebus.SessionBus();
+		bus.getObject("org.cloudeebus.Sample", "/org/cloudeebus/Sample", callAdd);
+	}
+	
+	function gotAddResult(result) {
+		alert("Got result: " + result);
+	}
+	
+	function callAdd(proxy) {
+		proxy.Add(10,5).then(gotAddResult, cloudeebus.log);
+	}
+	
+	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
 
