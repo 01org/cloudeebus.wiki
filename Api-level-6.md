@@ -137,26 +137,31 @@ Unregisters the DBus Named Service corresponding to the current `cloudeebus.Serv
 #### `addAgent(agent)`
 Creates an agent attached to the current `cloudeebus.Service` object. Returns a `cloudeebus.Promise` object.
 
-`agent` : the [agent](https://github.com/01org/cloudeebus/wiki/Api-level-6#cloudeebusagent-interface) to add on the service.  
+`agent` : the [agent](Api-level-6#cloudeebusagent-interface) to add on the service.  
 
 
 #### `removeAgent(agent)`
 Removes an agent from the current `cloudeebus.Service` object. Returns a `cloudeebus.Promise` object.
 
-`agent` : the [agent](https://github.com/01org/cloudeebus/wiki/Api-level-6#cloudeebusagent-interface) to remove from the service.  
+`agent` : the [agent](Api-level-6#cloudeebusagent-interface) to remove from the service.  
 
 
 ***
 ## `cloudeebus.Agent` Interface
 The object holding a cloudeebus agent.
 
+### Attributes
+`objectPath` : DBus path for this object.  
+`handler` : Javascript object implementing the interfaces, methods and signal emitters for this agent.
+`xml` : interfaces definition in DBus introspection XML format. 
+
 ### Constructor
 
-#### `cloudeebus.Agent(objPath, jsHandler, xml)`  
+#### `cloudeebus.Agent(objectPath, handler, xml)`  
 The `cloudeebus.Agent` constructor.  
 
-`objPath` : the agent's path on its DBus [service](https://github.com/01org/cloudeebus/wiki/Api-level-6#cloudeebusservice-interface).  
-`jsHandler` : Javascript object implementing the interfaces/methods for this agent. Methods to emit signals are automatically added to this handler object by the [cloudeebus.Service.addAgent](https://github.com/01org/cloudeebus/wiki/Api-level-6#addagentagent) function, named as the corresponding signal.    
+`objectPath` : the agent's path on its DBus [service](Api-level-6#cloudeebusservice-interface).  
+`handler` : Javascript object implementing the interfaces/methods for this agent. If the handler object implements several interfaces with conflicting method names, it must also have an [`interfaceProxies` dictionary](Api-level-6#attributes-1). Methods to emit signals are automatically added to this handler object by the [cloudeebus.Service.addAgent](Api-level-6#addagentagent) function, named as the corresponding signal. 
 `xml` : description of the interfaces/methods and signals this agent implements, in DBus introspection XML format.  
 
 
@@ -334,5 +339,4 @@ The following Javascript code exposes a DBus service that does additions.
 	}
 	
 	cloudeebus.connect("ws://localhost:9001", null, connectSuccess, alert);
-
 
