@@ -68,7 +68,7 @@ Returns a `cloudeebus.ProxyObject` object that can call DBus methods and be regi
 
 
 #### `addService(serviceName)`
-Creates a DBus Named Service. Returns a `cloudeebus.Promise` object.
+Creates a DBus Named Service. Returns a `cloudeebus.Promise` object. The Promise's `fulfillCallback` argument is a new `cloudeebus.Service` object.
 
 `serviceName` : requested DBus Named Service.  
 
