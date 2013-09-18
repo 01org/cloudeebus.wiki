@@ -18,21 +18,27 @@ Cloudeebus needs the Autobahn and Twisted Python frameworks. If not already inst
 
 ### cloudeebus.py command-line options
 
-	usage: cloudeebus.py [-h] [-d] [-o] [-p PORT] [-c CREDENTIALS] [-w WHITELIST]
+	usage: cloudeebus.py [-h] [-v] [-d] [-o] [-p PORT] [-c CREDENTIALS]
+	                     [-w WHITELIST] [-s SERVICELIST] [-n NETMASK]
 	
 	Javascript DBus bridge.
 	
 	optional arguments:
 	  -h, --help            show this help message and exit
+	  -v, --version         print version and exit
 	  -d, --debug           log debug info on standard output
 	  -o, --opendoor        allow anonymous access to all services
 	  -p PORT, --port PORT  port number
 	  -c CREDENTIALS, --credentials CREDENTIALS
 	                        path to credentials file
 	  -w WHITELIST, --whitelist WHITELIST
-	                        path to whitelist file
-
-
+	                        path to whitelist file (DBus services to use)
+	  -s SERVICELIST, --servicelist SERVICELIST
+	                        path to servicelist file (DBus services to export)
+	  -n NETMASK, --netmask NETMASK
+	                        netmask,IP filter (comma separated.) eg. : -n
+	                        127.0.0.1,192.168.2.0/24,10.12.16.0/255.255.255.0
+	
 ### Examples
 
 #### Running the server in debug mode with no security check
