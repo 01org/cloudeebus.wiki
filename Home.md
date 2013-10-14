@@ -64,3 +64,5 @@ Calls sample server. From the cloudeebus root folder:
 ### Python installer on [PyPI](https://pypi.python.org/pypi/cloudeebus)
 
 ### node.js version with [npm](https://npmjs.org/package/cloudeebus) 
+
+### yocto / OpenEmbedded [recipe](http://layers.openembedded.org/layerindex/recipe/20514/)
